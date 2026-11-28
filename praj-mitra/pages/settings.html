@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Customize your PrajaMitra language, appearance theme, notification filters, accessibility options, and privacy settings.">
+  <title>Settings | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="eyebrow" id="setHeroEyebrow" data-i18n="setEyebrow">PREFERENCES &amp; CONTROLS</span>
+          <h1 id="setHeroTitle" data-i18n="setHeroTitle">PrajaMitra Settings</h1>
+          <p class="mb-0" data-i18n="setHeroText">Choose your preferred language, display theme, notification filters, and accessibility options.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a href="profile.html" id="setTopProfileBtn" class="btn btn-outline-green btn-sm">
+            <i class="fa-regular fa-user me-1"></i><span data-i18n="navProfile">My Profile</span>
+          </a>
+          <button type="button" id="setResetBtn" class="btn btn-outline-green btn-sm">
+            <i class="fa-solid fa-rotate-left me-1"></i><span data-i18n="setResetBtn">Reset to Default</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container" style="max-width:960px;">
+      <div id="setStatusBanner" class="alert alert-success d-none py-2 px-3 small mb-4" role="status"></div>
+      <div id="setGuestBanner" class="notice d-none mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span id="setGuestBannerText" class="small">Viewing <strong>General Preferences</strong> (language, theme &amp; accessibility). Sign in to access Profile &amp; Account Settings.</span>
+        <a href="login.html" class="btn btn-green btn-sm" id="setGuestLoginBtn">Login / Register</a>
+      </div>
+
+      <!-- 1. Account Preferences (Shown only when logged in) -->
+      <div class="content-card mb-4" id="accountPrefsSection">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-circle mb-0"><i class="fa-regular fa-user"></i></div>
+            <div>
+              <h2 class="h5 fw-bold mb-1" data-i18n="setAccTitle">1. Account Preferences</h2>
+              <p class="small text-muted mb-0" data-i18n="setAccSub">View your signed-in name, email, and role. Edit allowed account details in Profile.</p>
+            </div>
+          </div>
+          <div id="setAccActions" class="d-flex gap-2 flex-wrap"></div>
+        </div>
+        <div id="setAccSummary" class="row g-3 mt-2 pt-3 border-top"></div>
+      </div>
+
+      <!-- 2. Language Settings -->
+      <div class="content-card mb-4" id="langPrefsSection">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="icon-circle mb-0"><i class="fa-solid fa-language"></i></div>
+          <div>
+            <h2 class="h5 fw-bold mb-1" data-i18n="setLangTitle">2. Language Settings</h2>
+            <p class="small text-muted mb-0" data-i18n="setLangSub">Choose English or తెలుగు (Telugu) as your preferred display language across PrajaMitra.</p>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="d-flex align-items-center gap-3 p-3 border rounded-3 cursor-pointer w-100" for="langRadioEn">
+              <input class="form-check-input mt-0" type="radio" name="pmLangChoice" id="langRadioEn" value="en">
+              <div>
+                <div class="fw-bold">English</div>
+                <div class="small text-muted" data-i18n="setLangEnNote">Display interface, schemes, and services in English</div>
+              </div>
+            </label>
+          </div>
+          <div class="col-md-6">
+            <label class="d-flex align-items-center gap-3 p-3 border rounded-3 cursor-pointer w-100" for="langRadioTe">
+              <input class="form-check-input mt-0" type="radio" name="pmLangChoice" id="langRadioTe" value="te">
+              <div>
+                <div class="fw-bold">తెలుగు (Telugu)</div>
+                <div class="small text-muted" data-i18n="setLangTeNote">ప్రజామిత్ర పేజీలు మరియు సమాచారాన్ని తెలుగులో చూడండి</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Notification Preferences -->
+      <div class="content-card mb-4" id="notifPrefsSection">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-circle mb-0"><i class="fa-regular fa-bell"></i></div>
+            <div>
+              <h2 class="h5 fw-bold mb-1" data-i18n="setNotifTitle">3. Notification Preferences</h2>
+              <p class="small text-muted mb-0" data-i18n="setNotifSub">Choose which published scheme updates, deadlines, and service announcements appear inside PrajaMitra.</p>
+            </div>
+          </div>
+          <span class="badge bg-success-subtle text-success" id="setNotifCountBadge">0 updates shown</span>
+        </div>
+
+        <div class="settings-option-row">
+          <div>
+            <div class="fw-semibold" data-i18n="setNotifSchemesLbl">Government scheme updates</div>
+            <div class="small text-muted" data-i18n="setNotifSchemesDesc">New scheme launches and eligibility rule updates</div>
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="prefNotifSchemes">
+          </div>
+        </div>
+
+        <div class="settings-option-row">
+          <div>
+            <div class="fw-semibold" data-i18n="setNotifDeadlinesLbl">Application deadlines and reminders</div>
+            <div class="small text-muted" data-i18n="setNotifDeadlinesDesc">Application start dates, closing deadlines, and extended dates</div>
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="prefNotifDeadlines">
+          </div>
+        </div>
+
+        <div class="settings-option-row">
+          <div>
+            <div class="fw-semibold" data-i18n="setNotifServicesLbl">New public service information</div>
+            <div class="small text-muted" data-i18n="setNotifServicesDesc">New citizen services, document rule updates, and public advisories</div>
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="prefNotifServices">
+          </div>
+        </div>
+
+        <div class="notice mt-3 small py-2" data-i18n="setNotifScopeNote">
+          <i class="fa-solid fa-circle-info me-2"></i>These toggles control what updates are shown on the Notifications Centre and navbar bell. SMS and email alerts are not enabled in this browser-only version.
+        </div>
+      </div>
+
+      <!-- 4. Appearance -->
+      <div class="content-card mb-4" id="appearanceSection">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-circle mb-0"><i class="fa-solid fa-display"></i></div>
+            <div>
+              <h2 class="h5 fw-bold mb-1" data-i18n="setAppTitle">4. Appearance</h2>
+              <p class="small text-muted mb-0" data-i18n="setAppSub">Switch between Light mode, Dark mode, or follow your device System setting.</p>
+            </div>
+          </div>
+          <div class="segmented-toggle" role="group" aria-label="Theme appearance">
+            <button type="button" class="segmented-btn" data-theme-choice="light">
+              <i class="fa-solid fa-sun"></i><span data-i18n="setThemeLight">Light</span>
+            </button>
+            <button type="button" class="segmented-btn" data-theme-choice="dark">
+              <i class="fa-solid fa-moon"></i><span data-i18n="setThemeDark">Dark</span>
+            </button>
+            <button type="button" class="segmented-btn" data-theme-choice="system">
+              <i class="fa-solid fa-laptop"></i><span data-i18n="setThemeSystem">System</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Accessibility -->
+      <div class="content-card mb-4" id="accessibilitySection">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="icon-circle mb-0"><i class="fa-solid fa-universal-access"></i></div>
+          <div>
+            <h2 class="h5 fw-bold mb-1" data-i18n="setA11yTitle">5. Accessibility</h2>
+            <p class="small text-muted mb-0" data-i18n="setA11ySub">Adjust text size, visual contrast, and animations for comfortable reading across all pages.</p>
+          </div>
+        </div>
+
+        <div class="settings-option-row">
+          <div>
+            <div class="fw-semibold" data-i18n="setA11yLargeLbl">Larger text size</div>
+            <div class="small text-muted" data-i18n="setA11yLargeDesc">Increases base font size across cards, checklists, and guides</div>
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="prefLargeText">
+          </div>
+        </div>
+
+        <div class="settings-option-row">
+          <div>
+            <div class="fw-semibold" data-i18n="setA11yContrastLbl">High contrast borders &amp; text</div>
+            <div class="small text-muted" data-i18n="setA11yContrastDesc">Sharpens text contrast and outlines for improved legibility</div>
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="prefHighContrast">
+          </div>
+        </div>
+
+        <div class="settings-option-row">
+          <div>
+            <div class="fw-semibold" data-i18n="setA11yMotionLbl">Reduce animations</div>
+            <div class="small text-muted" data-i18n="setA11yMotionDesc">Minimizes motion effects and transitions across the interface</div>
+          </div>
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="prefReduceMotion">
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Privacy & Security -->
+      <div class="content-card" id="privacySection">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="icon-circle mb-0"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h2 class="h5 fw-bold mb-1" data-i18n="setPrivTitle">6. Privacy &amp; Security</h2>
+            <p class="small text-muted mb-0" data-i18n="setPrivSub">How PrajaMitra stores data locally and protects citizen privacy.</p>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="p-3 rounded border h-100">
+              <div class="fw-bold small mb-1" data-i18n="setPrivLocalTitle"><i class="fa-solid fa-database me-1 text-success"></i>Browser Storage Only</div>
+              <p class="small text-muted mb-0" data-i18n="setPrivLocalDesc">Saved schemes, document checklists, reminders, feedback, and preferences are stored only in this browser's localStorage. Clearing browser site data will erase local changes.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded border h-100">
+              <div class="fw-bold small mb-1" data-i18n="setPrivSafeTitle"><i class="fa-solid fa-user-shield me-1 text-success"></i>No Sensitive ID Collection</div>
+              <p class="small text-muted mb-0" data-i18n="setPrivSafeDesc">PrajaMitra never asks for Aadhaar numbers, bank account numbers, PINs, or OTPs. Always complete applications only on verified official government websites.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2" id="setPrivLinks">
+          <a href="profile.html#passwordSection" id="setChangePwdLink" class="btn btn-green btn-sm">
+            <i class="fa-solid fa-key me-1"></i><span data-i18n="profUpdatePwdBtn">Change Password</span>
+          </a>
+          <a href="learning.html#safety" class="btn btn-outline-green btn-sm">
+            <i class="fa-solid fa-shield-halved me-1"></i><span data-i18n="setPrivGuideBtn">Cyber Safety Guide</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      function showSavedBanner(msg) {
+        const el = document.getElementById("setStatusBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("d-none");
+        clearTimeout(el._hideTimer);
+        el._hideTimer = setTimeout(() => el.classList.add("d-none"), 2800);
+      }
+
+      function renderAccountSummary(te) {
+        const session = window.PMAuth ? PMAuth.getSession() : null;
+        const summaryEl = document.getElementById("setAccSummary");
+        const actionsEl = document.getElementById("setAccActions");
+        const topProfBtn = document.getElementById("setTopProfileBtn");
+        const accSection = document.getElementById("accountPrefsSection");
+        const guestBanner = document.getElementById("setGuestBanner");
+        const guestBannerText = document.getElementById("setGuestBannerText");
+        const guestLoginBtn = document.getElementById("setGuestLoginBtn");
+        const changePwdLink = document.getElementById("setChangePwdLink");
+        const heroTitle = document.getElementById("setHeroTitle");
+
+        if (!session) {
+          topProfBtn.classList.add("d-none");
+          accSection.classList.add("d-none");
+          changePwdLink?.classList.add("d-none");
+          guestBanner.classList.remove("d-none");
+          heroTitle.textContent = te ? "సాధారణ ప్రాధాన్యతలు" : "General Preferences";
+          guestBannerText.innerHTML = te
+            ? "మీరు <strong>సాధారణ ప్రాధాన్యతలు</strong> (భాష, థీమ్ & యాక్సెసిబిలిటీ) చూస్తున్నారు. ప్రొఫైల్ & ఖాతా సెట్టింగ్స్ కోసం లాగిన్ అవ్వండి."
+            : "Viewing <strong>General Preferences</strong> (language, theme &amp; accessibility). Sign in to unlock Profile &amp; Account Settings.";
+          guestLoginBtn.textContent = te ? "లాగిన్ / కొత్త ఖాతా" : "Login / Register";
+          return;
+        }
+
+        accSection.classList.remove("d-none");
+        guestBanner.classList.add("d-none");
+        changePwdLink?.classList.remove("d-none");
+        heroTitle.textContent = te ? "ఖాతా సెట్టింగ్స్" : "Account Settings";
+
+        const role = PMAuth.normalizeRole(session.role);
+        const isAdm = role === "admin";
+        topProfBtn.classList.remove("d-none");
+        actionsEl.innerHTML = `
+          <a href="profile.html" class="btn btn-green btn-sm"><i class="fa-regular fa-user me-1"></i>${isAdm ? (te ? "అడ్మిన్ ప్రొఫైల్" : "Edit Admin Profile") : (te ? "ప్రొఫైల్ సవరించు" : "Edit Profile")}</a>
+          <a href="${isAdm ? "admin.html" : "user-dashboard.html"}" class="btn btn-outline-green btn-sm"><i class="fa-solid fa-table-columns me-1"></i>${te ? "డాష్‌బోర్డ్" : "Dashboard"}</a>
+        `;
+        summaryEl.innerHTML = `
+          <div class="col-sm-4">
+            <div class="small text-muted">${te ? "పేరు" : "Name"}</div>
+            <div class="fw-bold">${PMAuth.escapeHtml(session.name)}</div>
+          </div>
+          <div class="col-sm-4">
+            <div class="small text-muted">${te ? "ఇమెయిల్" : "Email"}</div>
+            <div class="fw-bold">${PMAuth.escapeHtml(session.email)}</div>
+          </div>
+          <div class="col-sm-4">
+            <div class="small text-muted">${te ? "పాత్ర & వర్గం" : "Role & Category"}</div>
+            <div>
+              <span class="badge ${isAdm ? "bg-success" : "bg-primary"}">${isAdm ? (te ? "అడ్మిన్" : "Admin") : (te ? "యూజర్" : "User")}</span>
+              <span class="small text-muted ms-1">${PMAuth.escapeHtml(session.category || "Citizen")}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSettingsState() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const prefs = window.PMAuth ? PMAuth.getPreferences() : {};
+
+        renderAccountSummary(te);
+
+        // Language radios
+        document.getElementById("langRadioEn").checked = lang === "en";
+        document.getElementById("langRadioTe").checked = lang === "te";
+
+        // Notification toggles
+        document.getElementById("prefNotifSchemes").checked = prefs.notifSchemes !== false;
+        document.getElementById("prefNotifDeadlines").checked = prefs.notifDeadlines !== false;
+        document.getElementById("prefNotifServices").checked = prefs.notifServices !== false;
+
+        if (window.PMNotifications && typeof PMNotifications.getFilteredPublished === "function") {
+          const shownCount = PMNotifications.getFilteredPublished().length;
+          document.getElementById("setNotifCountBadge").textContent = te
+            ? `${shownCount} అప్‌డేట్లు చూపబడుతున్నాయి`
+            : `${shownCount} updates shown`;
+        }
+
+        // Appearance buttons
+        const activeTheme = prefs.appearance || "light";
+        document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === activeTheme);
+        });
+
+        // Accessibility switches
+        document.getElementById("prefLargeText").checked = Boolean(prefs.largeText);
+        document.getElementById("prefHighContrast").checked = Boolean(prefs.highContrast);
+        document.getElementById("prefReduceMotion").checked = Boolean(prefs.reduceMotion);
+      }
+
+      function saveAndNotify(partial) {
+        if (!window.PMAuth) return;
+        PMAuth.savePreferences(partial);
+        window.dispatchEvent(new CustomEvent("pm-prefs-change"));
+        renderSettingsState();
+        const te = (window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "te";
+        showSavedBanner(te ? "సెట్టింగ్స్ సేవ్ చేయబడ్డాయి." : "Preferences saved.");
+      }
+
+      document.querySelectorAll('input[name="pmLangChoice"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+          if (typeof window.setLanguage === "function") {
+            window.setLanguage(radio.value);
+          }
+          const te = radio.value === "te";
+          showSavedBanner(te ? "భాష తెలుగుకు మార్చబడింది." : "Language switched to English.");
+        });
+      });
+
+      document.getElementById("prefNotifSchemes")?.addEventListener("change", e => saveAndNotify({ notifSchemes: e.target.checked }));
+      document.getElementById("prefNotifDeadlines")?.addEventListener("change", e => saveAndNotify({ notifDeadlines: e.target.checked }));
+      document.getElementById("prefNotifServices")?.addEventListener("change", e => saveAndNotify({ notifServices: e.target.checked }));
+
+      document.querySelectorAll("[data-theme-choice]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          saveAndNotify({ appearance: btn.getAttribute("data-theme-choice") });
+        });
+      });
+
+      document.getElementById("prefLargeText")?.addEventListener("change", e => saveAndNotify({ largeText: e.target.checked }));
+      document.getElementById("prefHighContrast")?.addEventListener("change", e => saveAndNotify({ highContrast: e.target.checked }));
+      document.getElementById("prefReduceMotion")?.addEventListener("change", e => saveAndNotify({ reduceMotion: e.target.checked }));
+
+      document.getElementById("setResetBtn")?.addEventListener("click", () => {
+        if (window.PMAuth && typeof PMAuth.resetPreferences === "function") {
+          PMAuth.resetPreferences();
+          window.dispatchEvent(new CustomEvent("pm-prefs-change"));
+          renderSettingsState();
+          const te = (window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "te";
+          showSavedBanner(te ? "సెట్టింగ్స్ డిఫాల్ట్‌కు రీసెట్ చేయబడ్డాయి." : "Settings restored to default.");
+        }
+      });
+
+      window.addEventListener("pm-lang-change", renderSettingsState);
+      renderSettingsState();
+    })();
+  </script>
+</body>
+</html>

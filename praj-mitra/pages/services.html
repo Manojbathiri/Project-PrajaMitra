@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="svcEyebrow">SERVICE DIRECTORY</span>
+      <h1 data-i18n="svcHeroTitle">Explore public services</h1>
+      <p data-i18n="svcHeroText">Browse 18 citizen service categories. Click <strong>Process &amp; Eligibility</strong> on any card to view its visual step-by-step flow, required documents, and safety precautions.</p>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="notice mb-4" data-i18n="svcNotice">
+        <i class="fa-solid fa-circle-info me-2"></i>Service requirements and procedures can change. Always confirm the latest details on the linked official <code>.gov.in</code> / <code>.nic.in</code> portal and never share OTPs or banking PINs.
+      </div>
+
+      <div class="row g-2 mb-4 align-items-center">
+        <div class="col-md-6">
+          <input type="search" id="serviceFilterInput" class="form-control" placeholder="Filter services (e.g. Aadhaar, Passport, Health, Transport, Ration)..." data-i18n-placeholder="svcSearchPh">
+        </div>
+        <div class="col-md-6 d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-green" data-svc-cat="all" data-i18n="svcFilterAll">All (18)</button>
+          <button type="button" class="btn btn-sm btn-outline-green" data-svc-cat="citizens" data-i18n="svcFilterCitizens">Citizen Groups</button>
+          <button type="button" class="btn btn-sm btn-outline-green" data-svc-cat="identity" data-i18n="svcFilterIdentity">Identity &amp; Docs</button>
+          <button type="button" class="btn btn-sm btn-outline-green" data-svc-cat="essentials" data-i18n="svcFilterEssentials">Health, Land &amp; Utilities</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="servicesGrid">
+        <div class="col-md-6 col-xl-4" id="farmers" data-cat="citizens">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+            <span class="tag align-self-start" data-i18n="svc1Tag">AGRICULTURE</span>
+            <h3 class="mt-2" data-i18n="svc1Title">Farmers &amp; Agriculture</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc1L1">Farmer registration, PM-KISAN &amp; e-KYC updates</li>
+              <li data-i18n="svc1L2">Crop insurance &amp; weather advisories</li>
+              <li data-i18n="svc1L3">Soil health card &amp; minimum support price info</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="farmers" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://agricoop.nic.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" id="students" data-cat="citizens">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-user-graduate"></i></div>
+            <span class="tag align-self-start" data-i18n="svc2Tag">EDUCATION</span>
+            <h3 class="mt-2" data-i18n="svc2Title">Students &amp; Education</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc2L1">Central &amp; state scholarship portals (NSP)</li>
+              <li data-i18n="svc2L2">Academic Bank of Credits &amp; marksheets</li>
+              <li data-i18n="svc2L3">Digital learning &amp; skill certification</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="students" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" id="women" data-cat="citizens">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon rose"><i class="fa-solid fa-hands-holding-circle"></i></div>
+            <span class="tag align-self-start" data-i18n="svc3Tag">WOMEN &amp; CHILD</span>
+            <h3 class="mt-2" data-i18n="svc3Title">Women &amp; Welfare</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc3L1">Women helpline (181) &amp; One Stop Centres</li>
+              <li data-i18n="svc3L2">Maternity &amp; nutrition support programmes</li>
+              <li data-i18n="svc3L3">Self-help group &amp; entrepreneurship resources</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="women" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://wcd.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" id="senior" data-cat="citizens">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-person-cane"></i></div>
+            <span class="tag align-self-start" data-i18n="svc4Tag">SENIOR CITIZENS</span>
+            <h3 class="mt-2" data-i18n="svc4Title">Senior Citizens</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc4L1">Old-age, widow &amp; disability pension portals</li>
+              <li data-i18n="svc4L2">Digital Life Certificate (Jeevan Pramaan)</li>
+              <li data-i18n="svc4L3">Elderline helpline (14567) &amp; welfare care</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="senior" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://nsap.nic.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" id="identity" data-cat="identity">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-id-card"></i></div>
+            <span class="tag align-self-start" data-i18n="svc5Tag">IDENTITY</span>
+            <h3 class="mt-2" data-i18n="svc5Title">Aadhaar, PAN &amp; Certificates</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc5L1">Aadhaar address/biometric update &amp; PVC card</li>
+              <li data-i18n="svc5L2">PAN card application, e-PAN &amp; Aadhaar link</li>
+              <li data-i18n="svc5L3">Income, caste &amp; residence certificate info</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="identity" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="identity">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-check-to-slot"></i></div>
+            <span class="tag align-self-start" data-i18n="svc6Tag">ELECTIONS</span>
+            <h3 class="mt-2" data-i18n="svc6Title">Voter ID &amp; Electoral Roll</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc6L1">New voter registration (Form 6) online</li>
+              <li data-i18n="svc6L2">Address transfer &amp; name correction (Form 8)</li>
+              <li data-i18n="svc6L3">Download digital e-EPIC &amp; locate polling booth</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="voter" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="identity">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-passport"></i></div>
+            <span class="tag align-self-start" data-i18n="svc7Tag">TRAVEL &amp; ID</span>
+            <h3 class="mt-2" data-i18n="svc7Title">Passport Seva</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc7L1">Fresh &amp; renewal passport document advisor</li>
+              <li data-i18n="svc7L2">Fee calculator &amp; PSK appointment availability</li>
+              <li data-i18n="svc7L3">Track application &amp; police verification status</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="passport" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="identity">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <span class="tag align-self-start" data-i18n="svc8Tag">E-GOVERNANCE</span>
+            <h3 class="mt-2" data-i18n="svc8Title">DigiLocker &amp; UMANG</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc8L1">Store verified marksheets, RC &amp; Aadhaar safely</li>
+              <li data-i18n="svc8L2">Access 1,500+ central &amp; state services on UMANG</li>
+              <li data-i18n="svc8L3">Explore state Meeseva / Grama Sachivalayam info</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="digilocker" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-heart-pulse"></i></div>
+            <span class="tag align-self-start" data-i18n="svc9Tag">HEALTHCARE</span>
+            <h3 class="mt-2" data-i18n="svc9Title">Health ID (ABHA) &amp; PM-JAY</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc9L1">Create your 14-digit ABHA digital health ID</li>
+              <li data-i18n="svc9L2">Check Ayushman Bharat empanelled hospitals</li>
+              <li data-i18n="svc9L3">Free doctor tele-consultation via eSanjeevani</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="health" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://abdm.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-car"></i></div>
+            <span class="tag align-self-start" data-i18n="svc10Tag">TRANSPORT</span>
+            <h3 class="mt-2" data-i18n="svc10Title">Driving Licence &amp; Parivahan</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc10L1">Learner &amp; permanent driving licence applications</li>
+              <li data-i18n="svc10L2">Vehicle RC status, fitness &amp; challan check</li>
+              <li data-i18n="svc10L3">Contactless Aadhaar-based licence renewal</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="transport" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+            <span class="tag align-self-start" data-i18n="svc11Tag">CIVIL SUPPLIES</span>
+            <h3 class="mt-2" data-i18n="svc11Title">Ration Card &amp; Food Security</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc11L1">One Nation One Ration Card portability info</li>
+              <li data-i18n="svc11L2">Check beneficiary list &amp; e-KYC status</li>
+              <li data-i18n="svc11L3">Locate nearest Fair Price Shop details</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="ration" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://nfsa.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-briefcase"></i></div>
+            <span class="tag align-self-start" data-i18n="svc12Tag">EMPLOYMENT</span>
+            <h3 class="mt-2" data-i18n="svc12Title">Jobs &amp; Skill Training (NCS)</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc12L1">National Career Service job &amp; employer listings</li>
+              <li data-i18n="svc12L2">Vocational courses on Skill India Digital</li>
+              <li data-i18n="svc12L3">Apprenticeship &amp; career counselling support</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="jobs" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="citizens">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+            <span class="tag align-self-start" data-i18n="svc13Tag">WORKERS &amp; PF</span>
+            <h3 class="mt-2" data-i18n="svc13Title">EPFO &amp; e-Shram Services</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc13L1">Check UAN passbook, PF balance &amp; claim status</li>
+              <li data-i18n="svc13L2">Register unorganised workers on e-Shram portal</li>
+              <li data-i18n="svc13L3">Update bank KYC &amp; e-nomination online</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="epfo" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-map-location-dot"></i></div>
+            <span class="tag align-self-start" data-i18n="svc14Tag">LAND &amp; PROPERTY</span>
+            <h3 class="mt-2" data-i18n="svc14Title">Land Records (Meebhoomi)</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc14L1">Check Adangal / Pahani &amp; 1B land records</li>
+              <li data-i18n="svc14L2">View village maps &amp; FMB sketches online</li>
+              <li data-i18n="svc14L3">Verify mutation &amp; Aadhaar seeding status</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="land" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://meebhoomi.ap.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="identity">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-baby"></i></div>
+            <span class="tag align-self-start" data-i18n="svc15Tag">CIVIL REGISTRATION</span>
+            <h3 class="mt-2" data-i18n="svc15Title">Birth &amp; Death Certificates</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc15L1">Register birth or death events via CRS portal</li>
+              <li data-i18n="svc15L2">Check local municipal or Grama Sachivalayam steps</li>
+              <li data-i18n="svc15L3">Verify digital certificate QR authenticity</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="birth" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://dc.crsorgi.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+            <span class="tag align-self-start" data-i18n="svc16Tag">SMALL BUSINESS</span>
+            <h3 class="mt-2" data-i18n="svc16Title">MSME Udyam Registration</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc16L1">Free online registration for micro &amp; small businesses</li>
+              <li data-i18n="svc16L2">Download official Udyam Registration Certificate</li>
+              <li data-i18n="svc16L3">Access MUDRA &amp; PM SVANidhi credit linkages</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="msme" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="essentials">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-fire-flame-simple"></i></div>
+            <span class="tag align-self-start" data-i18n="svc17Tag">HOUSEHOLD UTILITIES</span>
+            <h3 class="mt-2" data-i18n="svc17Title">LPG Subsidy, Solar &amp; Power</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc17L1">Check LPG PAHAL subsidy &amp; Ujjwala eligibility</li>
+              <li data-i18n="svc17L2">Explore PM Surya Ghar rooftop solar subsidies</li>
+              <li data-i18n="svc17L3">Official state electricity consumer portals</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="utilities" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://pmsuryaghar.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-cat="identity">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-scale-balanced"></i></div>
+            <span class="tag align-self-start" data-i18n="svc18Tag">CITIZEN RIGHTS</span>
+            <h3 class="mt-2" data-i18n="svc18Title">Public Grievance &amp; RTI</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="svc18L1">Submit &amp; track grievances on CPGRAMS</li>
+              <li data-i18n="svc18L2">File Right to Information (RTI) applications online</li>
+              <li data-i18n="svc18L3">Escalate delayed public services officially</li>
+            </ul>
+            <div class="card-action-bar">
+              <button type="button" class="btn btn-sm btn-green" data-service-guide="grievance" data-i18n="btnProcess"><i class="fa-solid fa-diagram-project me-1"></i>Process &amp; Eligibility</button>
+              <a href="https://pgportal.gov.in/" target="_blank" rel="noopener noreferrer" class="small fw-bold" data-i18n="btnOfficialPortal">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerFullDisclaimer">Independent information platform — not an official government website.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/process-guide-te.js"></script>
+  <script src="../js/process-guide.js"></script>
+  <script>
+    (function () {
+      const searchInput = document.getElementById("serviceFilterInput");
+      const cards = document.querySelectorAll("#servicesGrid > [data-cat]");
+      const catButtons = document.querySelectorAll("[data-svc-cat]");
+      let activeCat = "all";
+
+      function applyFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        cards.forEach(card => {
+          const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
+          const matchText = !q || card.textContent.toLowerCase().includes(q);
+          card.classList.toggle("d-none", !(matchCat && matchText));
+        });
+      }
+
+      searchInput.addEventListener("input", applyFilter);
+      catButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.svcCat;
+          catButtons.forEach(b => {
+            b.classList.toggle("btn-green", b === btn);
+            b.classList.toggle("btn-outline-green", b !== btn);
+          });
+          applyFilter();
+        });
+      });
+
+      document.getElementById("servicesGrid").addEventListener("click", e => {
+        const btn = e.target.closest("[data-service-guide]");
+        if (!btn) return;
+        const card = btn.closest(".content-card");
+        const fallback = {
+          title: card?.querySelector("h3")?.textContent?.trim(),
+          category: card?.querySelector(".tag")?.textContent?.trim(),
+          url: card?.querySelector("a[href]")?.getAttribute("href"),
+          updatedAt: card?.dataset.verifiedDate || "2026-11-26"
+        };
+        PMProcessGuide.openServiceGuide(btn.dataset.serviceGuide, fallback);
+      });
+
+      const storedSvcs = typeof getServices === "function" ? getServices() : [];
+      function decorateServiceCards() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const isTe = lang === "te";
+        const verPrefix = isTe ? "చివరి ధృవీకరణ" : "Last Verified";
+        const srcText = isTe ? "అధికారిక మూలం" : "Official Source";
+        document.querySelectorAll("#servicesGrid .content-card").forEach(card => {
+          const portalA = card.querySelector(".card-action-bar a[href]");
+          const href = portalA?.getAttribute("href") || "";
+          let matchedDate = "2026-11-26";
+          try {
+            const hHost = new URL(href).hostname.replace(/^www\./, "");
+            const hit = storedSvcs.find(s => s.url && new URL(s.url).hostname.replace(/^www\./, "") === hHost);
+            if (hit && hit.updatedAt) matchedDate = hit.updatedAt;
+          } catch {}
+          card.dataset.verifiedDate = matchedDate;
+          const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(matchedDate);
+          const fmt = m ? `${m[3]}/${m[2]}/${m[1]}` : matchedDate;
+          if (portalA) {
+            portalA.innerHTML = `${srcText} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>`;
+          }
+          let metaEl = card.querySelector(".card-source-meta");
+          if (!metaEl) {
+            metaEl = document.createElement("div");
+            metaEl.className = "card-source-meta";
+            const bar = card.querySelector(".card-action-bar");
+            if (bar) card.insertBefore(metaEl, bar);
+          }
+          metaEl.innerHTML = `<span><i class="fa-solid fa-circle-check text-success me-1"></i>${verPrefix}: ${fmt}</span>`;
+        });
+      }
+      window.addEventListener("pm-lang-change", decorateServiceCards);
+      decorateServiceCards();
+    })();
+  </script>
+</body>
+</html>

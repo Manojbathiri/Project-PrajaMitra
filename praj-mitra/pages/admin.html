@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrajaMitra frontend Admin Dashboard to manage services, government schemes, users and platform settings.">
+  <title>Admin Dashboard | PrajaMitra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Gate displayed if user is not signed in as admin -->
+  <section id="adminGate" class="auth-section d-none">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="content-card text-center p-4 p-md-5">
+            <div class="service-icon gold mx-auto mb-3"><i class="fa-solid fa-user-shield"></i></div>
+            <h1 class="h3 mb-2" style="color:var(--green);" data-i18n="admGateTitle">Admin Access Required</h1>
+            <p id="gateMessage" class="text-muted mb-4" data-i18n="admGateMsg">
+              Sign in with an administrator account to manage PrajaMitra services, schemes, and registered citizen profiles.
+            </p>
+            <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
+              <a href="login.html" class="btn btn-green" data-i18n="admGoLogin"><i class="fa-solid fa-right-to-bracket me-2"></i>Go to Login Page</a>
+              <button type="button" id="quickDemoAdminBtn" class="btn btn-outline-green" data-i18n="admQuickDemo">
+                <i class="fa-solid fa-bolt me-1"></i>Sign In as Demo Admin
+              </button>
+            </div>
+            <div class="small text-muted">
+              Demo credentials: <code>admin@prajamitra.in</code> / <code>Admin@123</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="adminShell" class="admin-shell d-none">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="px-2 mb-3">
+          <span class="eyebrow mb-1" data-i18n="admSidebarTitle">ADMIN CONSOLE</span>
+          <div id="adminUserSummary" class="small"></div>
+        </div>
+        <div class="admin-nav-group">
+          <div class="admin-nav-section" data-i18n="admSecOverview">OVERVIEW</div>
+          <button type="button" class="admin-nav-btn active" data-tab="overview">
+            <i class="fa-solid fa-chart-pie"></i><span data-i18n="admTabOverview">Dashboard</span>
+          </button>
+
+          <div class="admin-nav-section" data-i18n="admSecContent">CONTENT MANAGEMENT</div>
+          <button type="button" class="admin-nav-btn" data-tab="services">
+            <i class="fa-solid fa-compass"></i><span data-i18n="admTabServices">Services Directory</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="schemes">
+            <i class="fa-solid fa-landmark"></i><span data-i18n="admTabSchemes">Schemes Manager</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="guides">
+            <i class="fa-solid fa-list-check"></i><span data-i18n="admTabGuides">Application Guides</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="notifications">
+            <i class="fa-solid fa-bell"></i><span data-i18n="admTabNotifs">Notifications</span>
+          </button>
+
+          <div class="admin-nav-section" data-i18n="admSecUsers">USER MANAGEMENT</div>
+          <button type="button" class="admin-nav-btn" data-tab="users">
+            <i class="fa-solid fa-users"></i><span data-i18n="admTabUsers">Users &amp; Roles</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="feedback">
+            <i class="fa-solid fa-comments"></i><span data-i18n="admTabFeedback">User Feedback</span>
+          </button>
+
+          <div class="admin-nav-section" data-i18n="admSecSystem">SYSTEM</div>
+          <button type="button" class="admin-nav-btn" data-tab="activity">
+            <i class="fa-solid fa-clock-rotate-left"></i><span data-i18n="admTabActivity">Activity Logs</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-tab="settings">
+            <i class="fa-solid fa-sliders"></i><span data-i18n="admTabBackup">Data &amp; Backup</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-3 border-top mt-3">
+        <a href="profile.html" class="admin-nav-btn mb-1"><i class="fa-regular fa-user"></i><span data-i18n="navAdminProfile">Admin Profile</span></a>
+        <a href="settings.html" class="admin-nav-btn mb-1"><i class="fa-solid fa-gear"></i><span data-i18n="navSettings">Settings</span></a>
+        <a href="../index.html" class="admin-nav-btn mb-1"><i class="fa-solid fa-arrow-up-right-from-square"></i><span data-i18n="admViewSite">View Public Site</span></a>
+        <button type="button" id="adminLogoutBtn" class="admin-nav-btn text-danger"><i class="fa-solid fa-right-from-bracket"></i><span data-i18n="admSignOut">Sign Out</span></button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- Tab 1: Overview -->
+      <section id="tab-overview" class="admin-tab-panel">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1" data-i18n="admOvEyebrow">ADMINISTRATION</span>
+            <h1 data-i18n="admOvTitle">Dashboard Overview</h1>
+            <p class="small text-muted mb-0 mt-1" data-i18n="admOvSub">Monitor public services, government schemes, notifications and citizen activity from one place.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="schemes.html" class="btn btn-outline-green btn-sm" data-i18n="admPreviewSchemes"><i class="fa-solid fa-eye me-1"></i>Preview Schemes Page</a>
+          </div>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
+          <div class="col">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="mini-icon"><i class="fa-solid fa-compass"></i></span>
+                <span class="kpi-pill green" data-i18n="admKpiBadgeSvc">Services</span>
+              </div>
+              <div class="stat-value" id="kpiServices">0</div>
+              <div class="stat-label" data-i18n="admKpiSvc">Listed Services</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="mini-icon gold"><i class="fa-solid fa-landmark"></i></span>
+                <span class="kpi-pill amber" data-i18n="admKpiBadgeSch">Schemes</span>
+              </div>
+              <div class="stat-value" id="kpiSchemes">0</div>
+              <div class="stat-label" data-i18n="admKpiSch">Published Schemes</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="mini-icon"><i class="fa-solid fa-circle-check"></i></span>
+                <span class="kpi-pill green" data-i18n="admKpiBadgeVer">Verified</span>
+              </div>
+              <div class="stat-value" id="kpiVerified">0</div>
+              <div class="stat-label" data-i18n="admKpiVer">Verified Schemes</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="mini-icon blue"><i class="fa-solid fa-users"></i></span>
+                <span class="kpi-pill blue" data-i18n="admKpiBadgeUsr">Users</span>
+              </div>
+              <div class="stat-value" id="kpiUsers">0</div>
+              <div class="stat-label" data-i18n="admKpiUsr">Registered Accounts</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="mini-icon blue"><i class="fa-solid fa-bell"></i></span>
+                <span class="kpi-pill blue" data-i18n="admKpiBadgeNotif">Alerts</span>
+              </div>
+              <div class="stat-value" id="kpiNotifs">0</div>
+              <div class="stat-label" data-i18n="admKpiNotif">Published Notifications</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="admin-panel h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                  <h2 class="h6 fw-bold mb-0" style="color:var(--green);" data-i18n="admChartSvc">Service Distribution</h2>
+                  <div class="small text-muted" data-i18n="admChartSvcSub">Number of listed services by category</div>
+                </div>
+                <button type="button" id="toggleAllCatsBtn" class="btn btn-link btn-sm p-0 fw-semibold text-decoration-none" style="color:var(--green2);font-size:0.78rem;">View All Categories</button>
+              </div>
+              <div id="serviceChart" class="flex-grow-1"></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="admin-panel h-100 d-flex flex-column">
+              <div class="mb-3">
+                <h2 class="h6 fw-bold mb-0" style="color:var(--green);" data-i18n="admChartUsr">Account Distribution</h2>
+                <div class="small text-muted" data-i18n="admChartUsrSub">Roles, active status &amp; latest registration</div>
+              </div>
+              <div id="userBreakdownChart" class="flex-grow-1"></div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="admin-panel">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h2 class="h6 fw-bold mb-0" style="color:var(--green);" data-i18n="admActivityTitle">Recent Activity</h2>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Filter recent activity">
+                    <button type="button" class="btn btn-green" data-act-filter="all">All</button>
+                    <button type="button" class="btn btn-outline-green" data-act-filter="admin">Admin Activity</button>
+                    <button type="button" class="btn btn-outline-green" data-act-filter="citizen">Citizen Activity</button>
+                  </div>
+                  <button type="button" id="viewAllActivityBtn" class="btn btn-link btn-sm p-0 fw-bold text-decoration-none" style="color:var(--green2);" data-i18n="admViewAllAct">View All Activity &rarr;</button>
+                </div>
+              </div>
+              <div id="activityFeed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Services Directory -->
+      <section id="tab-services" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">CONTENT MANAGEMENT</span>
+            <h1 data-i18n="admSvcHeading">Services Directory</h1>
+          </div>
+          <button type="button" id="addServiceBtn" class="btn btn-green" data-i18n="admAddSvc">
+            <i class="fa-solid fa-plus me-2"></i>Add Service
+          </button>
+        </div>
+
+        <div class="admin-panel">
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <input type="search" id="serviceSearchInput" class="form-control" placeholder="Search services by title, category, or description...">
+            </div>
+            <div class="col-md-5">
+              <select id="serviceCategoryFilter" class="form-select">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                  <th>Official Link</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="servicesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Schemes Manager -->
+      <section id="tab-schemes" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">SCHEME EXPLORER</span>
+            <h1 data-i18n="admSchHeading">Government Schemes</h1>
+          </div>
+          <button type="button" id="addSchemeBtn" class="btn btn-green" data-i18n="admAddSch">
+            <i class="fa-solid fa-plus me-2"></i>Add Scheme
+          </button>
+        </div>
+
+        <div class="admin-panel">
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <input type="search" id="schemeSearchInput" class="form-control" placeholder="Search schemes by name, target group, or description...">
+            </div>
+            <div class="col-md-5">
+              <select id="schemeGroupFilter" class="form-select">
+                <option value="all">All Target Groups</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th>Scheme</th>
+                  <th>Target Group</th>
+                  <th>Status</th>
+                  <th>Last Verified</th>
+                  <th>Portal</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="schemesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Notifications Manager -->
+      <section id="tab-notifications" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">CITIZEN ALERTS</span>
+            <h1 data-i18n="admNotifHeading">Notifications Manager</h1>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="notifications.html" class="btn btn-outline-green" data-i18n="admPreviewNotifs"><i class="fa-solid fa-eye me-1"></i>View Live Feed</a>
+            <button type="button" id="addNotifBtn" class="btn btn-green" data-i18n="admAddNotif">
+              <i class="fa-solid fa-plus me-2"></i>Add Notification
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="row g-2 mb-3">
+            <div class="col-md-5">
+              <input type="search" id="notifSearchInput" class="form-control" placeholder="Search notifications by title or details...">
+            </div>
+            <div class="col-md-4">
+              <select id="notifCategoryFilter" class="form-select">
+                <option value="all">All Categories</option>
+                <option value="new_scheme">New government schemes</option>
+                <option value="new_service">Newly implemented services</option>
+                <option value="start_date">Application start dates</option>
+                <option value="last_date">Last dates for applications</option>
+                <option value="extended_deadline">Extended application deadlines</option>
+                <option value="eligibility_change">Eligibility criteria changes</option>
+                <option value="document_update">Required document updates</option>
+                <option value="announcement">Important announcements</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select id="notifStatusFilter" class="form-select">
+                <option value="all">All Statuses</option>
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+                <option value="Expired">Expired</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th>Notification</th>
+                  <th>Category</th>
+                  <th>Start / Last Date</th>
+                  <th>Publish / Verified</th>
+                  <th>Status</th>
+                  <th>Source</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="notifsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Users & Roles -->
+      <section id="tab-users" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">ACCESS CONTROL</span>
+            <h1 data-i18n="admUsrHeading">Users &amp; Roles</h1>
+          </div>
+          <button type="button" id="addUserBtn" class="btn btn-green" data-i18n="admAddUsr">
+            <i class="fa-solid fa-user-plus me-2"></i>Add User
+          </button>
+        </div>
+
+        <div class="admin-panel">
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <input type="search" id="userSearchInput" class="form-control" placeholder="Search users by name, email, or citizen group...">
+            </div>
+            <div class="col-md-5">
+              <select id="userRoleFilter" class="form-select">
+                <option value="all">All Roles</option>
+                <option value="admin">Admin</option>
+                <option value="user">User (Citizen)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Group</th>
+                  <th>Language</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Application Guides Manager -->
+      <section id="tab-guides" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">CITIZEN GUIDANCE</span>
+            <h1 data-i18n="admGuiHeading">Application Guides Manager</h1>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="guides.html" class="btn btn-outline-green" data-i18n="admPreviewGuides"><i class="fa-solid fa-eye me-1"></i>Preview Guides</a>
+            <button type="button" id="addGuideBtn" class="btn btn-green" data-i18n="admAddGui">
+              <i class="fa-solid fa-plus me-2"></i>Add Guide Update
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th>Guide Title</th>
+                  <th>Category</th>
+                  <th>Checklist Items</th>
+                  <th>Updated</th>
+                  <th>Portal</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="guidesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: User Feedback Viewer -->
+      <section id="tab-feedback" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">CITIZEN SUBMISSIONS</span>
+            <h1 data-i18n="admFbHeading">User Feedback</h1>
+          </div>
+          <div>
+            <select id="feedbackStatusFilter" class="form-select form-select-sm">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Reviewed">Reviewed</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="table-responsive">
+            <table class="table admin-table align-middle">
+              <thead>
+                <tr>
+                  <th>Citizen</th>
+                  <th>Topic &amp; Subject</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Activity Logs -->
+      <section id="tab-activity" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">SYSTEM AUDIT</span>
+            <h1 data-i18n="admTabActivity">Activity Logs</h1>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <input type="search" id="actLogSearchInput" class="form-control" placeholder="Search activity by user name or action...">
+            </div>
+            <div class="col-md-5">
+              <select id="actLogRoleSelect" class="form-select">
+                <option value="all">All Activity</option>
+                <option value="admin">Admin Activity</option>
+                <option value="citizen">Citizen Activity</option>
+              </select>
+            </div>
+          </div>
+          <div id="fullActivityLogList"></div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Data & Backup -->
+      <section id="tab-settings" class="admin-tab-panel d-none">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow mb-1">LOCAL STORAGE TOOLS</span>
+            <h1 data-i18n="admBakHeading">Data &amp; Backup</h1>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="admin-panel h-100">
+              <h2 class="h6 fw-bold" style="color:var(--green);" data-i18n="admExportTitle">Export JSON Snapshot</h2>
+              <p class="small text-muted" data-i18n="admExportDesc">Download all services, schemes, activity logs, and non-sensitive user profiles stored in this browser as a formatted JSON file.</p>
+              <button type="button" id="exportDataBtn" class="btn btn-green" data-i18n="admExportBtn">
+                <i class="fa-solid fa-download me-2"></i>Download Backup JSON
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="admin-panel h-100">
+              <h2 class="h6 fw-bold text-danger" data-i18n="admResetTitle">Reset Demo Data</h2>
+              <p class="small text-muted" data-i18n="admResetDesc">Restore the default PrajaMitra services, schemes, and sample accounts in browser storage. Your current session stays active.</p>
+              <button type="button" id="resetDemoBtn" class="btn btn-outline-danger" data-i18n="admResetBtn">
+                <i class="fa-solid fa-rotate-left me-2"></i>Restore Default Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit Service Modal -->
+  <div class="modal fade" id="serviceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="serviceForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="serviceModalTitle">Add Public Service</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="serviceIdField">
+          <div class="mb-3">
+            <label for="serviceTitleField" class="form-label">Service Title *</label>
+            <input type="text" class="form-control" id="serviceTitleField" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label for="serviceCategoryField" class="form-label">Category *</label>
+              <input type="text" class="form-control" id="serviceCategoryField" placeholder="e.g. Identity" required>
+            </div>
+            <div class="col-6">
+              <label for="serviceStatusField" class="form-label">Status</label>
+              <select class="form-select" id="serviceStatusField">
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="serviceUrlField" class="form-label">Official Portal URL *</label>
+            <input type="url" class="form-control" id="serviceUrlField" placeholder="https://..." required>
+          </div>
+          <div class="mb-0">
+            <label for="serviceDescField" class="form-label">Description *</label>
+            <textarea class="form-control" id="serviceDescField" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Scheme Modal -->
+  <div class="modal fade" id="schemeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="schemeForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="schemeModalTitle">Add Government Scheme</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="schemeIdField">
+          <div class="mb-3">
+            <label for="schemeTitleField" class="form-label">Scheme Name *</label>
+            <input type="text" class="form-control" id="schemeTitleField" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label for="schemeGroupField" class="form-label">Target Group *</label>
+              <input type="text" class="form-control" id="schemeGroupField" placeholder="e.g. Farmers" required>
+            </div>
+            <div class="col-6">
+              <label for="schemeStatusField" class="form-label">Verification Status</label>
+              <select class="form-select" id="schemeStatusField">
+                <option value="Verified">Verified</option>
+                <option value="Review Needed">Review Needed</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="schemeUrlField" class="form-label">Official URL *</label>
+            <input type="url" class="form-control" id="schemeUrlField" placeholder="https://..." required>
+          </div>
+          <div class="mb-0">
+            <label for="schemeDescField" class="form-label">Summary *</label>
+            <textarea class="form-control" id="schemeDescField" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Scheme</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="userForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Add User Account</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="newUserName" class="form-label">Full Name *</label>
+            <input type="text" class="form-control" id="newUserName" required>
+          </div>
+          <div class="mb-3">
+            <label for="newUserEmail" class="form-label">Email *</label>
+            <input type="email" class="form-control" id="newUserEmail" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label for="newUserRole" class="form-label">Role</label>
+              <select class="form-select" id="newUserRole">
+                <option value="user">User (Citizen)</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="newUserLang" class="form-label">Language</label>
+              <select class="form-select" id="newUserLang">
+                <option value="en">English</option>
+                <option value="te">తెలుగు</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-0">
+            <label for="newUserPass" class="form-label">Initial Password *</label>
+            <input type="password" class="form-control" id="newUserPass" minlength="6" placeholder="Min 6 characters" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-green">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Notification Modal -->
+  <div class="modal fade" id="notifModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="notifForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="notifModalTitle">Add Notification</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="notifIdField">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label for="notifTitleField" class="form-label">Notification Title (English) *</label>
+              <input type="text" class="form-control" id="notifTitleField" required>
+            </div>
+            <div class="col-md-4">
+              <label for="notifCategoryField" class="form-label">Category *</label>
+              <select class="form-select" id="notifCategoryField" required>
+                <option value="new_scheme">New government scheme</option>
+                <option value="new_service">Newly implemented service</option>
+                <option value="start_date">Application start date</option>
+                <option value="last_date">Last date for application</option>
+                <option value="extended_deadline">Extended deadline</option>
+                <option value="eligibility_change">Eligibility criteria change</option>
+                <option value="document_update">Required document update</option>
+                <option value="announcement">Important announcement</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="notifTitleTeField" class="form-label">Notification Title in Telugu (తెలుగు — optional)</label>
+              <input type="text" class="form-control" id="notifTitleTeField" placeholder="Optional Telugu title">
+            </div>
+            <div class="col-12">
+              <label for="notifDescField" class="form-label">Description / Details *</label>
+              <textarea class="form-control" id="notifDescField" rows="2" required></textarea>
+            </div>
+            <div class="col-12">
+              <label for="notifDescTeField" class="form-label">Description in Telugu (optional)</label>
+              <textarea class="form-control" id="notifDescTeField" rows="2" placeholder="Optional Telugu description"></textarea>
+            </div>
+            <div class="col-md-3">
+              <label for="notifStartField" class="form-label">Start Date</label>
+              <input type="date" class="form-control" id="notifStartField">
+            </div>
+            <div class="col-md-3">
+              <label for="notifLastField" class="form-label">Last Date</label>
+              <input type="date" class="form-control" id="notifLastField">
+            </div>
+            <div class="col-md-3">
+              <label for="notifPublishField" class="form-label">Publish Date *</label>
+              <input type="date" class="form-control" id="notifPublishField" required>
+            </div>
+            <div class="col-md-3">
+              <label for="notifVerifiedField" class="form-label">Last Verified *</label>
+              <input type="date" class="form-control" id="notifVerifiedField" required>
+            </div>
+            <div class="col-md-6">
+              <label for="notifUrlField" class="form-label">Official Source URL *</label>
+              <input type="url" class="form-control" id="notifUrlField" placeholder="https://..." required>
+            </div>
+            <div class="col-md-3">
+              <label for="notifAppStatusField" class="form-label">Application Status</label>
+              <select class="form-select" id="notifAppStatusField">
+                <option value="Open">Open</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Closing Soon">Closing Soon</option>
+                <option value="Closed">Closed</option>
+                <option value="Ongoing (no fixed deadline)">Ongoing (no fixed deadline)</option>
+                <option value="Date Not Announced">Date Not Announced</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="notifStatusField" class="form-label">Notification Status</label>
+              <select class="form-select" id="notifStatusField">
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+                <option value="Expired">Expired</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Notification</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Application Guide Modal -->
+  <div class="modal fade" id="guideModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="guideForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="guideModalTitle">Add Application Guide Update</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="guideIdField">
+          <div class="mb-3">
+            <label for="guideTitleField" class="form-label">Guide Title *</label>
+            <input type="text" class="form-control" id="guideTitleField" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label for="guideCatField" class="form-label">Category *</label>
+              <input type="text" class="form-control" id="guideCatField" placeholder="e.g. IDENTITY" required>
+            </div>
+            <div class="col-6">
+              <label for="guideUrlField" class="form-label">Official URL</label>
+              <input type="url" class="form-control" id="guideUrlField" placeholder="https://...">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="guideSummaryField" class="form-label">Summary *</label>
+            <textarea class="form-control" id="guideSummaryField" rows="2" required></textarea>
+          </div>
+          <div class="mb-0">
+            <label for="guideStepsField" class="form-label">Checklist Steps (one per line) *</label>
+            <textarea class="form-control" id="guideStepsField" rows="4" placeholder="Step 1&#10;Step 2&#10;Step 3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Guide</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080;">
+    <div id="adminToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="adminToastBody">Saved</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

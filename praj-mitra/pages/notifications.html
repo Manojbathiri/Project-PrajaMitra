@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Latest government scheme updates, new services, application start dates, deadlines, eligibility changes and official announcements.">
+  <title>Notifications | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="ntfEyebrow">UPDATES &amp; ALERTS</span>
+      <h1 data-i18n="ntfHeroTitle">PrajaMitra Notifications</h1>
+      <p data-i18n="ntfHeroText">Stay informed about new schemes, new services, application start &amp; last dates, extended deadlines, eligibility changes, document updates and official advisories.</p>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="notice mb-4" data-i18n="ntfNotice">
+        <i class="fa-solid fa-circle-info me-2"></i>Updates are published from the PrajaMitra Admin Dashboard with a Last Verified date. Always verify final dates and rules on the linked official <code>.gov.in</code> source.
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+          <div class="stat-card">
+            <div class="stat-value" id="ntfStatTotal">0</div>
+            <div class="stat-label" data-i18n="ntfStatTotalLbl">Published Updates</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="stat-card">
+            <div class="stat-value" id="ntfStatUnread">0</div>
+            <div class="stat-label" data-i18n="ntfStatUnreadLbl">Unread Updates</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="stat-card">
+            <div class="stat-value" id="ntfStatDeadlines">0</div>
+            <div class="stat-label" data-i18n="ntfStatDeadlinesLbl">Active Deadlines &amp; Extensions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-2 mb-3 align-items-center">
+        <div class="col-md-6">
+          <input type="search" id="ntfSearchInput" class="form-control" placeholder="Search updates by scheme, service, date, or keyword..." data-i18n-placeholder="ntfSearchPh">
+        </div>
+        <div class="col-md-6 d-flex flex-wrap justify-content-md-end gap-2">
+          <a href="calendar.html" class="btn btn-sm btn-outline-green"><i class="fa-solid fa-calendar-days me-1"></i><span data-i18n="navCalendar">Scheme Calendar</span></a>
+          <a href="settings.html#notifPrefsSection" class="btn btn-sm btn-outline-green"><i class="fa-solid fa-sliders me-1"></i><span data-i18n="navSettings">Settings</span></a>
+          <button type="button" id="ntfUnreadOnlyBtn" class="btn btn-sm btn-outline-green" data-i18n="ntfUnreadOnly">Unread Only</button>
+          <button type="button" id="ntfMarkAllBtn" class="btn btn-sm btn-green" data-i18n="ntfMarkAll">Mark All as Read</button>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-4" id="ntfCategoryTabs"></div>
+
+      <div class="d-flex flex-column gap-3" id="ntfListContainer"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const tabsEl = document.getElementById("ntfCategoryTabs");
+      const listEl = document.getElementById("ntfListContainer");
+      const searchEl = document.getElementById("ntfSearchInput");
+      const unreadBtn = document.getElementById("ntfUnreadOnlyBtn");
+      const markAllBtn = document.getElementById("ntfMarkAllBtn");
+
+      let activeCat = "all";
+      let unreadOnly = false;
+
+      function renderTabs() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const isTe = lang === "te";
+        const cats = PMNotifications.CATEGORIES;
+        const buttons = [
+          { key: "all", label: isTe ? "అన్నీ" : "All Updates" },
+          ...Object.entries(cats).map(([k, v]) => ({ key: k, label: isTe ? v.te : v.en }))
+        ];
+        tabsEl.innerHTML = buttons.map(b => `
+          <button type="button" class="btn btn-sm ${activeCat === b.key ? "btn-green" : "btn-outline-green"}" data-ntf-cat="${b.key}">
+            ${PMAuth.escapeHtml(b.label)}
+          </button>
+        `).join("");
+      }
+
+      function renderNotifications() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const isTe = lang === "te";
+        const published = typeof PMNotifications.getFilteredPublished === "function"
+          ? PMNotifications.getFilteredPublished()
+          : PMNotifications.getPublished();
+        const readSet = new Set(PMNotifications.getReadIds());
+        const q = searchEl.value.trim().toLowerCase();
+
+        document.getElementById("ntfStatTotal").textContent = published.length;
+        document.getElementById("ntfStatUnread").textContent = published.filter(n => !readSet.has(n.id)).length;
+        document.getElementById("ntfStatDeadlines").textContent = published.filter(
+          n => n.category === "last_date" || n.category === "extended_deadline" || n.lastDate
+        ).length;
+
+        const filtered = published.filter(n => {
+          const loc = PMNotifications.localizeNotif(n, lang);
+          const matchCat = activeCat === "all" || n.category === activeCat;
+          const matchUnread = !unreadOnly || !readSet.has(n.id);
+          const hay = `${n.title} ${n.desc} ${n.titleTe || ""} ${n.descTe || ""} ${n.startDate || ""} ${n.lastDate || ""}`.toLowerCase();
+          const matchQ = !q || hay.includes(q);
+          return matchCat && matchUnread && matchQ;
+        });
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="content-card text-center text-muted py-5">
+              ${isTe ? "సరిపోయే నోటిఫికేషన్లు కనుగొనబడలేదు." : "No matching notifications found."}
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(n => {
+          const loc = PMNotifications.localizeNotif(n, lang);
+          const cat = PMNotifications.getCategoryInfo(n.category);
+          const appStatus = PMNotifications.getApplicationStatusInfo(n);
+          const isUnread = !readSet.has(n.id);
+          const metaChips = [];
+
+          if (n.startDate) {
+            metaChips.push(`<span class="notif-meta-chip"><i class="fa-regular fa-calendar-plus"></i><strong>${isTe ? "దరఖాస్తు ప్రారంభం" : "Application starts"}:</strong> ${PMAuth.escapeHtml(PMNotifications.formatDisplayDate(n.startDate))}</span>`);
+          }
+          if (n.lastDate) {
+            metaChips.push(`<span class="notif-meta-chip"><i class="fa-regular fa-calendar-xmark"></i><strong>${isTe ? "చివరి తేదీ" : "Last date"}:</strong> ${PMAuth.escapeHtml(PMNotifications.formatDisplayDate(n.lastDate))}</span>`);
+          }
+          metaChips.push(`<span class="notif-meta-chip"><strong>${isTe ? "దరఖాస్తు స్థితి" : "Application status"}:</strong> <span class="app-status-pill ${PMAuth.escapeHtml(appStatus.badgeClass)}">${PMAuth.escapeHtml(isTe ? appStatus.te : appStatus.en)}</span></span>`);
+          if (n.publishDate) {
+            metaChips.push(`<span class="notif-meta-chip"><i class="fa-regular fa-clock"></i><strong>${isTe ? "ప్రచురణ" : "Published"}:</strong> ${PMAuth.escapeHtml(PMNotifications.formatDisplayDate(n.publishDate))}</span>`);
+          }
+          if (n.lastVerified) {
+            metaChips.push(`<span class="notif-meta-chip"><i class="fa-solid fa-circle-check text-success"></i><strong>${isTe ? "చివరి ధృవీకరణ" : "Last Verified"}:</strong> ${PMAuth.escapeHtml(PMNotifications.formatDisplayDate(n.lastVerified))}</span>`);
+          }
+
+          return `
+            <article class="notif-card ${isUnread ? "unread" : ""}">
+              <div class="d-flex align-items-start gap-3">
+                <span class="notif-drop-icon ${PMAuth.escapeHtml(cat.badgeClass)}" style="width:42px;height:42px;font-size:1.05rem;">
+                  <i class="fa-solid ${PMAuth.escapeHtml(cat.icon)}"></i>
+                </span>
+                <div class="flex-grow-1 min-w-0">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="notif-cat-pill ${PMAuth.escapeHtml(cat.badgeClass)}">${PMAuth.escapeHtml(isTe ? cat.te : cat.en)}</span>
+                      ${isUnread ? `<span class="badge bg-success-subtle text-success">${isTe ? "కొత్తది" : "New"}</span>` : ""}
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      ${isUnread ? `<button type="button" class="btn btn-sm btn-outline-green py-0 px-2" data-mark-read="${PMAuth.escapeHtml(n.id)}">${isTe ? "చదివినట్లు గుర్తించు" : "Mark read"}</button>` : ""}
+                      <a href="${PMAuth.escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="small fw-bold" style="color:var(--green2);">
+                        ${isTe ? "అధికారిక మూలం" : "Official Source"} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                      </a>
+                    </div>
+                  </div>
+                  <h2 class="h5 fw-bold mb-1" style="color:var(--green);">${PMAuth.escapeHtml(loc.displayTitle)}</h2>
+                  <p class="mb-0 text-muted small">${PMAuth.escapeHtml(loc.displayDesc)}</p>
+                  ${metaChips.length ? `<div class="notif-meta-row">${metaChips.join("")}</div>` : ""}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      tabsEl.addEventListener("click", e => {
+        const btn = e.target.closest("[data-ntf-cat]");
+        if (!btn) return;
+        activeCat = btn.dataset.ntfCat;
+        renderTabs();
+        renderNotifications();
+      });
+
+      listEl.addEventListener("click", e => {
+        const btn = e.target.closest("[data-mark-read]");
+        if (!btn) return;
+        PMNotifications.markAsRead(btn.dataset.markRead);
+        renderNotifications();
+      });
+
+      unreadBtn.addEventListener("click", () => {
+        unreadOnly = !unreadOnly;
+        unreadBtn.classList.toggle("btn-green", unreadOnly);
+        unreadBtn.classList.toggle("btn-outline-green", !unreadOnly);
+        renderNotifications();
+      });
+
+      markAllBtn.addEventListener("click", () => {
+        PMNotifications.markAllRead();
+        renderNotifications();
+      });
+
+      searchEl.addEventListener("input", renderNotifications);
+      window.addEventListener("pm-lang-change", () => {
+        renderTabs();
+        renderNotifications();
+      });
+
+      renderTabs();
+      renderNotifications();
+    })();
+  </script>
+</body>
+</html>

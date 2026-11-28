@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Schemes | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="schEyebrow">SCHEME EXPLORER</span>
+      <h1 data-i18n="schHeroTitle">Discover government schemes</h1>
+      <p data-i18n="schHeroText">Explore 20+ welfare programmes. Click <strong>Process &amp; Eligibility</strong> on any scheme to see its visual step-by-step flow, eligibility rules, required documents, and safety precautions.</p>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="notice mb-4" data-i18n="schNotice">
+        <i class="fa-solid fa-circle-info me-2"></i>PrajaMitra does not decide eligibility or submit applications. Scheme details may change; always confirm final rules on the official <code>.gov.in</code> portal and never share OTPs or banking PINs.
+      </div>
+
+      <div class="row g-2 mb-4">
+        <div class="col-md-7">
+          <input type="search" id="schemeSearch" class="form-control" placeholder="Search schemes by name, benefit or keyword..." data-i18n-placeholder="schSearchPh">
+        </div>
+        <div class="col-md-5">
+          <select id="schemeGroupSelect" class="form-select">
+            <option value="all" data-i18n="schAllGroups">All Citizen Groups</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-4" id="schemeList"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/process-guide-te.js"></script>
+  <script src="../js/process-guide.js"></script>
+  <script>
+    (function () {
+      const listEl = document.getElementById("schemeList");
+      const searchEl = document.getElementById("schemeSearch");
+      const groupEl = document.getElementById("schemeGroupSelect");
+      const allSchemes = getSchemes();
+
+      function populateGroups() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const prev = groupEl.value || "all";
+        const allLabel = (PM_TRANSLATIONS[lang] && PM_TRANSLATIONS[lang].schAllGroups) || "All Citizen Groups";
+        const groups = [...new Set(allSchemes.map(s => s.group))];
+        groupEl.innerHTML = `<option value="all">${PMAuth.escapeHtml(allLabel)}</option>` +
+          groups.map(g => {
+            let label = g;
+            if (lang === "te" && window.PM_SCHEME_TE) {
+              const sample = allSchemes.find(s => s.group === g && PM_SCHEME_TE[s.id]);
+              if (sample) label = PM_SCHEME_TE[sample.id].group;
+            }
+            return `<option value="${PMAuth.escapeHtml(g)}">${PMAuth.escapeHtml(label)}</option>`;
+          }).join("");
+        if (groups.includes(prev)) groupEl.value = prev;
+      }
+
+      function localizeScheme(s, lang) {
+        if (lang === "te" && window.PM_SCHEME_TE && window.PM_SCHEME_TE[s.id]) {
+          return { ...s, ...window.PM_SCHEME_TE[s.id] };
+        }
+        return s;
+      }
+
+      function renderSchemes() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const pack = PM_TRANSLATIONS[lang] || PM_TRANSLATIONS.en;
+        const q = searchEl.value.trim().toLowerCase();
+        const grp = groupEl.value;
+        const favIds = PMAuth.getFavourites();
+
+        const filtered = allSchemes.filter(s => {
+          const loc = localizeScheme(s, lang);
+          const hay = (s.title + " " + s.group + " " + s.desc + " " + loc.title + " " + loc.group + " " + loc.desc).toLowerCase();
+          const matchQ = !q || hay.includes(q);
+          const matchG = grp === "all" || s.group === grp;
+          return matchQ && matchG;
+        });
+
+        listEl.innerHTML = filtered.length
+          ? filtered.map(s => {
+            const loc = localizeScheme(s, lang);
+            const isFav = favIds.includes(s.id);
+            const saveLabel = isFav
+              ? (lang === "te" ? "సేవ్ అయింది" : "Saved")
+              : (lang === "te" ? "సేవ్ చేయి" : "Save");
+            const verRaw = s.verifiedAt || "2026-11-26";
+            const vm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(verRaw);
+            const verFmt = vm ? `${vm[3]}/${vm[2]}/${vm[1]}` : verRaw;
+            const verLabel = lang === "te" ? "చివరి ధృవీకరణ" : "Last Verified";
+            const srcLabel = lang === "te" ? "అధికారిక మూలం" : "Official Source";
+            return `
+              <div class="col-md-6 col-xl-4">
+                <article class="content-card d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="tag">${PMAuth.escapeHtml(loc.group.toUpperCase())}</span>
+                    <button type="button" class="btn btn-sm ${isFav ? "btn-green" : "btn-outline-green"}" data-fav-scheme="${PMAuth.escapeHtml(s.id)}" title="${saveLabel}">
+                      <i class="fa-${isFav ? "solid" : "regular"} fa-bookmark me-1"></i>${saveLabel}
+                    </button>
+                  </div>
+                  <h3>${PMAuth.escapeHtml(loc.title)}</h3>
+                  <p class="flex-grow-1">${PMAuth.escapeHtml(loc.desc)}</p>
+                  <div class="card-source-meta">
+                    <span><i class="fa-solid fa-circle-check text-success me-1"></i>${verLabel}: ${PMAuth.escapeHtml(verFmt)}</span>
+                  </div>
+                  <div class="card-action-bar">
+                    <button type="button" class="btn btn-sm btn-green" data-scheme-guide="${PMAuth.escapeHtml(s.id)}">
+                      ${pack.btnProcess}
+                    </button>
+                    <a href="${PMAuth.escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="small fw-bold" title="${srcLabel}">
+                      ${srcLabel} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            `;
+          }).join("")
+          : `<div class="col-12"><div class="content-card text-center text-muted py-4">${PMAuth.escapeHtml(pack.schNoMatch)}</div></div>`;
+      }
+
+      listEl.addEventListener("click", e => {
+        const favBtn = e.target.closest("[data-fav-scheme]");
+        if (favBtn) {
+          PMAuth.toggleFavourite(favBtn.dataset.favScheme);
+          renderSchemes();
+          return;
+        }
+        const btn = e.target.closest("[data-scheme-guide]");
+        if (!btn) return;
+        const schemeObj = allSchemes.find(s => s.id === btn.dataset.schemeGuide);
+        if (schemeObj) {
+          const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+          PMProcessGuide.openSchemeGuide(localizeScheme(schemeObj, lang));
+        }
+      });
+
+      window.addEventListener("pm-lang-change", () => {
+        populateGroups();
+        renderSchemes();
+      });
+
+      searchEl.addEventListener("input", renderSchemes);
+      groupEl.addEventListener("change", renderSchemes);
+      populateGroups();
+      renderSchemes();
+    })();
+  </script>
+</body>
+</html>

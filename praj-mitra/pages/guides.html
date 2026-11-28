@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How-to Guides | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="guiEyebrow">STEP-BY-STEP HELP</span>
+      <h1 data-i18n="guiHeroTitle">Application &amp; document guides</h1>
+      <p data-i18n="guiHeroText">Prepare before you begin. Check off each step below (your checklist progress is saved automatically in your browser), then verify exact requirements on the official portal.</p>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="notice mb-4" data-i18n="guiNotice">
+        <i class="fa-solid fa-circle-info me-2"></i>Checklists are saved locally on your device for convenience. Always confirm the latest document list and official fee structure on the linked government portal.
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6" id="aadhaar">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-id-card"></i></div>
+            <span class="tag" data-i18n="svc5Tag">IDENTITY</span>
+            <h3 class="mt-2" data-i18n="gui1Title">Aadhaar: before you visit</h3>
+            <p data-i18n="gui1Desc">For enrolment, address change, or biometric updates, review UIDAI's accepted document list before booking an appointment.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui1C1">Check whether your update is available online via myAadhaar</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui1C2">Review accepted Proof of Identity &amp; Address documents</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui1C3">Locate an authorised Aadhaar Seva Kendra if biometrics are needed</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui1C4">Never share your Aadhaar OTP with anyone</span></label>
+            </div>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener" data-i18n="gui1Link">Visit UIDAI <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="income">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-file-lines"></i></div>
+            <span class="tag" data-i18n="homeCard2Tag">CERTIFICATES</span>
+            <h3 class="mt-2" data-i18n="gui2Title">Income &amp; caste certificates</h3>
+            <p data-i18n="gui2Desc">Requirements vary by state and issuing authority. Residents should verify the current procedure on their state portal or authorised service centre.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Common preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui2C1">Confirm exact certificate category (income, caste, or residence)</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui2C2">Keep identity, address proof and ration/household card ready</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui2C3">Gather salary slip, employer or self-declaration income details</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui2C4">Save your application acknowledgement number to track status</span></label>
+            </div>
+            <a href="https://www.ap.gov.in/" target="_blank" rel="noopener" data-i18n="gui2Link">Andhra Pradesh portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="pan">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-address-card"></i></div>
+            <span class="tag" data-i18n="svc5Tag">TAX &amp; FINANCE</span>
+            <h3 class="mt-2" data-i18n="gui3Title">PAN card &amp; Aadhaar linking</h3>
+            <p data-i18n="gui3Desc">Apply for a new PAN, request name/DOB corrections, download e-PAN, or verify whether your PAN is linked with Aadhaar.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui3C1">Verify exact spelling of your name and date of birth across IDs</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui3C2">Keep an active mobile number linked to Aadhaar for e-KYC</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui3C3">Check PAN–Aadhaar link status on the Income Tax e-Filing portal</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui3C4">Use only official Protean / UTIITSL / Income Tax links</span></label>
+            </div>
+            <a href="https://www.incometax.gov.in/" target="_blank" rel="noopener" data-i18n="gui3Link">Income Tax e-Filing Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="voter">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-check-to-slot"></i></div>
+            <span class="tag" data-i18n="svc6Tag">ELECTIONS</span>
+            <h3 class="mt-2" data-i18n="gui4Title">Voter ID registration &amp; corrections</h3>
+            <p data-i18n="gui4Desc">First-time voters (18+) can submit Form 6 online, while existing voters can transfer constituencies or fix spelling errors with Form 8.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui4C1">Check if your name already appears in the electoral roll</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui4C2">Prepare a recent passport-size photo and age/address proof</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui4C3">Choose the right form (Form 6 for new, Form 8 for updates)</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui4C4">Download digital e-EPIC once your EPIC number is generated</span></label>
+            </div>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener" data-i18n="gui4Link">ECI Voters Service Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="passport">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-passport"></i></div>
+            <span class="tag" data-i18n="svc7Tag">TRAVEL &amp; ID</span>
+            <h3 class="mt-2" data-i18n="gui5Title">Passport application guide</h3>
+            <p data-i18n="gui5Desc">Use Passport Seva's Document Advisor before submitting your application to avoid rescheduling your PSK appointment.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui5C1">Check Document Advisor for Fresh vs Re-issue requirements</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui5C2">Verify ECNR eligibility (Class 10 certificate if applicable)</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui5C3">Carry original documents + self-attested copies to PSK</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui5C4">Keep local residence details accurate for police verification</span></label>
+            </div>
+            <a href="https://www.passportindia.gov.in/" target="_blank" rel="noopener" data-i18n="gui5Link">Passport Seva Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="driving">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-car"></i></div>
+            <span class="tag" data-i18n="svc10Tag">TRANSPORT</span>
+            <h3 class="mt-2" data-i18n="gui6Title">Driving licence (Parivahan)</h3>
+            <p data-i18n="gui6Desc">Apply for a Learner Licence online, take the road-safety test, and book your permanent Driving Licence slot at your local RTO.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui6C1">Select your state and nearest RTO on Sarathi Parivahan</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui6C2">Upload age proof, address proof, photo and signature</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui6C3">Complete Form 1A medical certificate if 40+ or commercial class</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui6C4">Study traffic signs before attempting the Learner Licence test</span></label>
+            </div>
+            <a href="https://parivahan.gov.in/" target="_blank" rel="noopener" data-i18n="gui6Link">Parivahan Sewa <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-folder-open"></i></div>
+            <span class="tag" data-i18n="svc8Tag">BEST PRACTICES</span>
+            <h3 class="mt-2" data-i18n="gui7Title">Document preparation tips</h3>
+            <ul class="flex-grow-1">
+              <li data-i18n="gui7L1">Match spelling of your full name, parent's name and date of birth across all records.</li>
+              <li data-i18n="gui7L2">Scan documents cleanly in good lighting without cropped corners.</li>
+              <li data-i18n="gui7L3">Use only <code>.gov.in</code> or <code>.nic.in</code> official portals or authorised centres.</li>
+              <li data-i18n="gui7L4">Keep digital PDF copies of receipts and acknowledgement slips.</li>
+              <li data-i18n="gui7L5">Never upload sensitive documents to unverified third-party websites.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+            <span class="tag" data-i18n="svc8Tag">DIGITAL WALLET</span>
+            <h3 class="mt-2" data-i18n="gui8Title">Store digital documents in DigiLocker</h3>
+            <p data-i18n="gui8Desc">DigiLocker lets you fetch and store legally valid digital copies of Aadhaar, PAN, Driving Licence, Vehicle RC, and school certificates directly from issuers.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiSetupTitle">Setup steps</b>
+              <label><input type="checkbox"> <span data-i18n="gui8C1">Sign in with your mobile number or Aadhaar on DigiLocker</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui8C2">Fetch issued documents from UIDAI, CBSE, or Transport</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui8C3">Set a 6-digit security PIN and avoid sharing it</span></label>
+            </div>
+            <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener" data-i18n="gui8Link">Open DigiLocker <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="ration">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-basket-shopping"></i></div>
+            <span class="tag" data-i18n="svc11Tag">CIVIL SUPPLIES</span>
+            <h3 class="mt-2" data-i18n="gui9Title">Ration card updates &amp; e-KYC</h3>
+            <p data-i18n="gui9Desc">Keep family member details and Aadhaar e-KYC updated to continue smooth ration distribution under One Nation One Ration Card.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui9C1">Confirm Aadhaar linking for all listed family members</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui9C2">Carry birth/marriage proof if adding a new member</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui9C3">Complete biometric e-KYC at your authorised Fair Price Shop</span></label>
+            </div>
+            <a href="https://nfsa.gov.in/" target="_blank" rel="noopener" data-i18n="gui9Link">NFSA Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="abha">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-heart-pulse"></i></div>
+            <span class="tag" data-i18n="svc9Tag">HEALTHCARE</span>
+            <h3 class="mt-2" data-i18n="gui10Title">Ayushman Bharat (ABHA) health ID</h3>
+            <p data-i18n="gui10Desc">Create a free ABHA number to link prescriptions, lab reports and hospital discharge summaries digitally with your consent.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui10C1">Keep Aadhaar or Driving Licence ready for instant verification</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui10C2">Set a memorable ABHA address (username)</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui10C3">Download your ABHA card for hospital OPD queues</span></label>
+            </div>
+            <a href="https://abdm.gov.in/" target="_blank" rel="noopener" data-i18n="gui10Link">Visit ABDM Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="birth">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-baby"></i></div>
+            <span class="tag" data-i18n="svc15Tag">CIVIL RECORDS</span>
+            <h3 class="mt-2" data-i18n="gui11Title">Birth &amp; death certificate registration</h3>
+            <p data-i18n="gui11Desc">Register births or deaths within 21 days at the local hospital, municipality or Grama Sachivalayam through the official CRS workflow.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui11C1">Collect hospital birth/discharge summary or medical report</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui11C2">Verify exact parent names and child name before final submission</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui11C3">Keep your registration number to download certified copies</span></label>
+            </div>
+            <a href="https://dc.crsorgi.gov.in/" target="_blank" rel="noopener" data-i18n="gui11Link">CRS Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="grievance">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-scale-balanced"></i></div>
+            <span class="tag" data-i18n="svc18Tag">CITIZEN RIGHTS</span>
+            <h3 class="mt-2" data-i18n="gui12Title">Filing a public grievance or RTI</h3>
+            <p data-i18n="gui12Desc">If a public service is delayed or unresolved after contacting the local office, submit a structured complaint on CPGRAMS or request records under RTI.</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              <label><input type="checkbox"> <span data-i18n="gui12C1">Note your earlier application number, date and office name</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui12C2">Combine supporting proof into one clear PDF (under portal limit)</span></label>
+              <label><input type="checkbox"> <span data-i18n="gui12C3">Write short, factual points describing the issue and relief sought</span></label>
+            </div>
+            <a href="https://pgportal.gov.in/" target="_blank" rel="noopener" data-i18n="gui12Link">Open CPGRAMS <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <section id="adminGuidesSection" class="mt-4 d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <span class="eyebrow" data-i18n="guiCustomEyebrow">ADMIN UPDATED GUIDES</span>
+            <h2 class="h4 fw-bold mb-0 mt-1" data-i18n="guiCustomTitle">Latest Application Guide Updates</h2>
+          </div>
+        </div>
+        <div class="row g-4" id="adminGuidesGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const list = typeof getGuideUpdates === "function" ? getGuideUpdates() : [];
+      const wrap = document.getElementById("adminGuidesSection");
+      const grid = document.getElementById("adminGuidesGrid");
+      if (!wrap || !grid || !list.length) return;
+      wrap.classList.remove("d-none");
+      const esc = window.PMAuth ? PMAuth.escapeHtml : (s => String(s || ""));
+      grid.innerHTML = list.map(g => `
+        <div class="col-lg-6">
+          <div class="content-card d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="tag">${esc((g.category || "GUIDE").toUpperCase())}</span>
+              <span class="small text-muted">${esc(g.updatedAt || "")}</span>
+            </div>
+            <h3>${esc(g.title)}</h3>
+            <p>${esc(g.summary)}</p>
+            <div class="checklist flex-grow-1">
+              <b data-i18n="guiChecklistTitle">Preparation checklist</b>
+              ${(Array.isArray(g.steps) ? g.steps : []).map((st, idx) => {
+                const ckKey = `pm-check-custom-${g.id}-${idx}`;
+                const checked = localStorage.getItem(ckKey) === "1" ? "checked" : "";
+                return `<label><input type="checkbox" data-custom-guide-check="${esc(ckKey)}" ${checked}> <span>${esc(st)}</span></label>`;
+              }).join("")}
+            </div>
+            ${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>` : ""}
+          </div>
+        </div>
+      `).join("");
+      grid.addEventListener("change", e => {
+        const cb = e.target.closest("[data-custom-guide-check]");
+        if (!cb) return;
+        localStorage.setItem(cb.dataset.customGuideCheck, cb.checked ? "1" : "0");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Scheme Calendar | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <span class="eyebrow" data-i18n="calEyebrow">IMPORTANT DATES &amp; DEADLINES</span>
+          <h1 data-i18n="calHeroTitle">PrajaMitra – Government Scheme Calendar</h1>
+          <p class="mb-0" data-i18n="calHeroText">
+            Track application start dates, approaching deadlines, upcoming schemes, government exams &amp; scholarships, and important public-service announcements.
+          </p>
+        </div>
+        <a href="notifications.html" class="btn btn-outline-green btn-sm" data-i18n="calViewNotifsBtn">
+          <i class="fa-solid fa-bell me-1"></i>Notification Centre
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="notice mb-4">
+        <div class="fw-bold mb-1"><i class="fa-solid fa-circle-info me-2"></i><span data-i18n="calNoticeTitle">Calendar information</span></div>
+        <div class="small" data-i18n="calNotice">
+          This calendar contains sample demonstration events and verified updates published by PrajaMitra. Please confirm application dates and deadlines through official government portals.
+        </div>
+      </div>
+
+      <!-- Filters Row -->
+      <div class="content-card mb-4">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-5">
+            <input type="search" id="calSearchInput" class="form-control" placeholder="Search scheme, exam, scholarship, or announcement..." data-i18n-placeholder="calSearchPh">
+          </div>
+          <div class="col-md-3">
+            <select id="calGroupFilter" class="form-select"></select>
+          </div>
+          <div class="col-md-4">
+            <select id="calTypeFilter" class="form-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Main Interactive Monthly Calendar + Selected Date Panel -->
+        <div class="col-lg-8">
+          <div class="content-card pm-cal-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <h2 class="h5 fw-bold mb-0" style="color:var(--green);" data-i18n="calCardHeading">Calendar Updates</h2>
+                <span class="badge bg-secondary-subtle text-secondary" data-i18n="calDemoBadge">Demo Events</span>
+              </div>
+              <button type="button" id="calTodayBtn" class="btn btn-sm btn-outline-green" data-i18n="calJumpRefBtn">Jump to Today (Nov 2026)</button>
+            </div>
+
+            <!-- Month Switcher -->
+            <div class="pm-cal-monthbar mb-3">
+              <button type="button" id="calPrevBtn" class="pm-cal-navbtn" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+              <strong id="calMonthTitle" class="fs-5" style="color:var(--ink);">November 2026</strong>
+              <button type="button" id="calNextBtn" class="pm-cal-navbtn" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="pm-cal-weekdays" id="calWeekdays"></div>
+            <!-- Days Grid -->
+            <div class="pm-cal-grid" id="calGrid"></div>
+
+            <!-- Selected Date Detail Box -->
+            <div class="pm-cal-selected mt-4 pt-3 border-top">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h3 class="h6 fw-bold mb-0" id="calSelectedHeading">Selected date: 28 November 2026</h3>
+                <span class="small text-muted" id="calSelectedCount">0 events</span>
+              </div>
+              <div id="calSelectedEvents" class="d-grid gap-2"></div>
+
+              <!-- Legend -->
+              <div class="pm-cal-legend mt-3 pt-3 border-top" id="calLegend"></div>
+            </div>
+          </div>
+          <p class="small text-muted mt-2 mb-0" data-i18n="calFootnote">
+            Illustrative demonstration dates &amp; synced notification dates — always verify official dates on the linked department website.
+          </p>
+        </div>
+
+        <!-- Right Sidebar: Upcoming Deadlines & My Reminders -->
+        <div class="col-lg-4 d-flex flex-column gap-4">
+          <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="eyebrow" data-i18n="calUpcEyebrow">APPROACHING DATES</span>
+                <h2 class="h5 fw-bold mb-0 mt-1" data-i18n="calUpcTitle">Upcoming Deadlines &amp; Opens</h2>
+              </div>
+            </div>
+            <div id="calUpcomingList" class="d-grid gap-2"></div>
+          </div>
+
+          <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="eyebrow" data-i18n="calRemEyebrow">SAVED LOCALLY</span>
+                <h2 class="h5 fw-bold mb-0 mt-1" data-i18n="calRemTitle">My Deadline Reminders</h2>
+              </div>
+              <span class="badge bg-primary" id="calReminderCount">0</span>
+            </div>
+            <div id="calRemindersList" class="d-grid gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/calendar.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const esc = PMAuth.escapeHtml;
+      const monthTitleEl = document.getElementById("calMonthTitle");
+      const weekdaysEl = document.getElementById("calWeekdays");
+      const gridEl = document.getElementById("calGrid");
+      const selHeadingEl = document.getElementById("calSelectedHeading");
+      const selCountEl = document.getElementById("calSelectedCount");
+      const selEventsEl = document.getElementById("calSelectedEvents");
+      const legendEl = document.getElementById("calLegend");
+      const upcomingEl = document.getElementById("calUpcomingList");
+      const remindersEl = document.getElementById("calRemindersList");
+      const remCountEl = document.getElementById("calReminderCount");
+
+      const searchEl = document.getElementById("calSearchInput");
+      const groupFilterEl = document.getElementById("calGroupFilter");
+      const typeFilterEl = document.getElementById("calTypeFilter");
+
+      // Anchor reference date matches portal current date 2026-11-28
+      const REF_TODAY = "2026-11-28";
+      let viewYear = 2026;
+      let viewMonth = 10; // 0-indexed: 10 = November
+      let selectedDate = REF_TODAY;
+
+      function formatHumanDate(iso, lang) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        if (!m) return iso || "";
+        const monthsEn = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        const monthsTe = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
+        const idx = Number(m[2]) - 1;
+        return `${Number(m[3])} ${(lang === "te" ? monthsTe : monthsEn)[idx] || m[2]} ${m[1]}`;
+      }
+
+      function formatDDMMYYYY(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || "—");
+      }
+
+      function populateFilters() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const prevG = groupFilterEl.value || "all";
+        const prevT = typeFilterEl.value || "all";
+
+        groupFilterEl.innerHTML = `<option value="all">${te ? "అన్ని పౌర వర్గాలు" : "All Citizen Groups"}</option>` +
+          PMCalendar.GROUPS.map(g => `<option value="${esc(g.key)}">${esc(te ? g.te : g.en)}</option>`).join("");
+        groupFilterEl.value = prevG;
+
+        typeFilterEl.innerHTML = `<option value="all">${te ? "అన్ని ఈవెంట్ రకాలు" : "All Event Types"}</option>` +
+          Object.entries(PMCalendar.EVENT_TYPES).map(([k, v]) => `<option value="${esc(k)}">${esc(te ? v.te : v.en)}</option>`).join("");
+        typeFilterEl.value = prevT;
+      }
+
+      function getFilteredEvents() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const q = searchEl.value.trim().toLowerCase();
+        const grp = groupFilterEl.value || "all";
+        const tp = typeFilterEl.value || "all";
+
+        return PMCalendar.getEvents().filter(ev => {
+          const matchG = grp === "all" || ev.group.toLowerCase() === grp.toLowerCase();
+          const matchT = tp === "all" || ev.type === tp;
+          const hay = `${ev.title} ${ev.desc} ${ev.titleTe || ""} ${ev.descTe || ""} ${ev.group} ${ev.date}`.toLowerCase();
+          const matchQ = !q || hay.includes(q);
+          return matchG && matchT && matchQ;
+        }).map(ev => PMCalendar.localizeEvent(ev, lang));
+      }
+
+      function renderCalendar() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const events = getFilteredEvents();
+
+        const monthsEn = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        const monthsTe = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
+        monthTitleEl.textContent = `${(te ? monthsTe : monthsEn)[viewMonth]} ${viewYear}`;
+
+        const wkEn = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+        const wkTe = ["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"];
+        weekdaysEl.innerHTML = (te ? wkTe : wkEn).map(w => `<div>${w}</div>`).join("");
+
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const pad = n => String(n).padStart(2, "0");
+
+        const byDate = {};
+        events.forEach(ev => {
+          if (!byDate[ev.date]) byDate[ev.date] = [];
+          byDate[ev.date].push(ev);
+        });
+
+        let html = "";
+        for (let b = 0; b < firstDay; b++) {
+          html += `<div class="pm-cal-day empty" aria-hidden="true"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
+          const dayEvents = byDate[iso] || [];
+          const isSel = iso === selectedDate;
+          const isToday = iso === REF_TODAY;
+          const uniqueTypes = [...new Set(dayEvents.map(e => e.type))].slice(0, 3);
+          const dots = uniqueTypes.map(t => `<span class="pm-cal-dot ${PMCalendar.getTypeInfo(t).dotClass}"></span>`).join("");
+
+          html += `
+            <button type="button" class="pm-cal-day ${isSel ? "selected" : ""} ${isToday ? "today" : ""}" data-cal-date="${iso}">
+              <span class="pm-cal-num">${d}</span>
+              <span class="pm-cal-dots">${dots}</span>
+            </button>
+          `;
+        }
+        gridEl.innerHTML = html;
+
+        // Render Selected Date details
+        const dayList = byDate[selectedDate] || [];
+        selHeadingEl.textContent = `${te ? "ఎంచుకున్న తేదీ" : "Selected date"}: ${formatHumanDate(selectedDate, lang)}`;
+        selCountEl.textContent = te ? `${dayList.length} అంశాలు` : `${dayList.length} event${dayList.length === 1 ? "" : "s"}`;
+
+        if (!dayList.length) {
+          selEventsEl.innerHTML = `
+            <div class="p-3 rounded-3 border text-muted small">
+              ${te ? "ఈ తేదీకి ధృవీకరించిన లేదా డెమో ప్రకటనలు లేవు. చుక్కలు ఉన్న ఇతర తేదీని క్లిక్ చేయండి లేదా రాబోయే గడువులను చూడండి." : "No scheduled or demo announcements on this date. Click a highlighted date with dots or check Upcoming Deadlines."}
+            </div>`;
+        } else {
+          selEventsEl.innerHTML = dayList.map(ev => renderEventCard(ev, lang)).join("");
+        }
+
+        // Render Legend
+        legendEl.innerHTML = Object.entries(PMCalendar.EVENT_TYPES).map(([k, v]) => `
+          <span class="pm-cal-legend-item">
+            <span class="pm-cal-dot ${v.dotClass}"></span>
+            <span>${esc(te ? v.te : v.en)}</span>
+          </span>
+        `).join("");
+
+        // Render Upcoming List (from REF_TODAY onward)
+        const upcoming = events.filter(ev => ev.date >= REF_TODAY).slice(0, 8);
+        upcomingEl.innerHTML = upcoming.length
+          ? upcoming.map(ev => {
+            const tp = PMCalendar.getTypeInfo(ev.type);
+            const isRem = PMCalendar.isReminderSet(ev.id);
+            return `
+              <div class="p-2 px-3 rounded-3 border">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                  <button type="button" class="btn btn-link btn-sm p-0 fw-bold text-decoration-none" style="color:var(--green2);" data-jump-date="${esc(ev.date)}">
+                    <i class="fa-regular fa-calendar me-1"></i>${esc(formatDDMMYYYY(ev.date))}
+                  </button>
+                  <span class="notif-cat-pill ${esc(tp.badgeClass)}">${esc(te ? tp.te : tp.en)}</span>
+                </div>
+                <div class="fw-semibold small mb-1">${esc(ev.displayTitle)}</div>
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <span class="small text-muted">${esc(PMCalendar.getGroupLabel(ev.group, lang))}</span>
+                  <button type="button" class="btn btn-sm ${isRem ? "btn-green" : "btn-outline-green"} py-0 px-2" data-toggle-rem="${esc(ev.id)}">
+                    <i class="fa-${isRem ? "solid" : "regular"} fa-bell me-1"></i>${isRem ? (te ? "రిమైండర్ సేవ్ అయింది" : "Reminder Saved") : (te ? "రిమైండర్ పెట్టు" : "Set Reminder")}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")
+          : `<p class="text-muted small mb-0">${te ? "సరిపోయే రాబోయే తేదీలు లేవు." : "No matching upcoming dates found."}</p>`;
+
+        renderReminders();
+      }
+
+      function renderEventCard(ev, lang) {
+        const te = lang === "te";
+        const tp = PMCalendar.getTypeInfo(ev.type);
+        const appSt = (window.PMNotifications && PMNotifications.getApplicationStatusInfo)
+          ? PMNotifications.getApplicationStatusInfo(ev.applicationStatus)
+          : { en: ev.applicationStatus || "Open", te: ev.applicationStatus || "Open", badgeClass: "app-st-open" };
+        const isRem = PMCalendar.isReminderSet(ev.id);
+        return `
+          <div class="pm-cal-event-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="notif-cat-pill ${esc(tp.badgeClass)}"><i class="fa-solid ${esc(tp.icon)} me-1"></i>${esc(te ? tp.te : tp.en)}</span>
+                <span class="tag">${esc(PMCalendar.getGroupLabel(ev.group, lang).toUpperCase())}</span>
+                <span class="app-status-pill ${esc(appSt.badgeClass)}">${esc(te ? appSt.te : appSt.en)}</span>
+              </div>
+              <button type="button" class="btn btn-sm ${isRem ? "btn-green" : "btn-outline-green"} py-0 px-2" data-toggle-rem="${esc(ev.id)}">
+                <i class="fa-${isRem ? "solid" : "regular"} fa-bell me-1"></i>${isRem ? (te ? "రిమైండర్ సేవ్ అయింది" : "Reminder Saved") : (te ? "రిమైండర్ పెట్టు" : "Set Reminder")}
+              </button>
+            </div>
+            <h4 class="h6 fw-bold mb-1" style="color:var(--green);">${esc(ev.displayTitle)}</h4>
+            <p class="small text-muted mb-2">${esc(ev.displayDesc)}${ev.isDemo ? (te ? " (నమూనా తేదీ — అధికారిక పోర్టల్‌లో నిర్ధారించండి)" : " (Sample demonstration date — verify on official portal)") : ""}</p>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+              <span class="text-muted"><i class="fa-solid fa-circle-check text-success me-1"></i>${te ? "చివరి ధృవీకరణ" : "Last Verified"}: ${esc(formatDDMMYYYY(ev.lastVerified || "2026-11-26"))}</span>
+              <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer" class="fw-bold" style="color:var(--green2);">
+                ${te ? "అధికారిక మూలం / పోర్టల్" : "Official Source / Portal"} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderReminders() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const ids = PMCalendar.getReminders();
+        const all = PMCalendar.getEvents().map(e => PMCalendar.localizeEvent(e, lang));
+        const saved = all.filter(e => ids.includes(e.id));
+        remCountEl.textContent = saved.length;
+
+        if (!saved.length) {
+          remindersEl.innerHTML = `<p class="text-muted small mb-0">${te ? "ఇంకా ఏ రిమైండర్లు సేవ్ చేయలేదు. ఏదైనా ఈవెంట్‌పై 'రిమైండర్ పెట్టు' క్లిక్ చేయండి." : "No reminders saved yet. Click 'Set Reminder' on any event or deadline."}</p>`;
+          return;
+        }
+        remindersEl.innerHTML = saved.map(ev => `
+          <div class="p-2 px-3 rounded-3 border d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <button type="button" class="btn btn-link btn-sm p-0 fw-bold text-decoration-none" style="color:var(--green2);" data-jump-date="${esc(ev.date)}">
+                ${esc(formatDDMMYYYY(ev.date))}
+              </button>
+              <div class="small fw-semibold">${esc(ev.displayTitle)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-toggle-rem="${esc(ev.id)}" title="${te ? "తొలగించు" : "Remove reminder"}">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        `).join("");
+      }
+
+      gridEl.addEventListener("click", e => {
+        const btn = e.target.closest("[data-cal-date]");
+        if (!btn) return;
+        selectedDate = btn.dataset.calDate;
+        renderCalendar();
+      });
+
+      document.body.addEventListener("click", e => {
+        const jumpBtn = e.target.closest("[data-jump-date]");
+        if (jumpBtn) {
+          const iso = jumpBtn.dataset.jumpDate;
+          const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+          if (m) {
+            viewYear = Number(m[1]);
+            viewMonth = Number(m[2]) - 1;
+            selectedDate = iso;
+            renderCalendar();
+          }
+          return;
+        }
+        const remBtn = e.target.closest("[data-toggle-rem]");
+        if (remBtn) {
+          PMCalendar.toggleReminder(remBtn.dataset.toggleRem);
+          renderCalendar();
+        }
+      });
+
+      document.getElementById("calPrevBtn").addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderCalendar();
+      });
+      document.getElementById("calNextBtn").addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderCalendar();
+      });
+      document.getElementById("calTodayBtn").addEventListener("click", () => {
+        viewYear = 2026;
+        viewMonth = 10;
+        selectedDate = REF_TODAY;
+        renderCalendar();
+      });
+
+      searchEl.addEventListener("input", renderCalendar);
+      groupFilterEl.addEventListener("change", renderCalendar);
+      typeFilterEl.addEventListener("change", renderCalendar);
+
+      window.addEventListener("pm-lang-change", () => {
+        populateFilters();
+        renderCalendar();
+      });
+
+      populateFilters();
+      renderCalendar();
+    })();
+  </script>
+</body>
+</html>

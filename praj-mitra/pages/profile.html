@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your PrajaMitra account details, role information, password, and active browser session.">
+  <title>My Profile | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sign-in Gate if not logged in -->
+  <section id="profGate" class="section-pad">
+    <div class="container" style="max-width:560px;">
+      <div class="content-card text-center py-5">
+        <div class="icon-circle mx-auto mb-3"><i class="fa-regular fa-user"></i></div>
+        <h2 class="h4 fw-bold mb-2" data-i18n="profGateTitle">Sign In Required</h2>
+        <p class="text-muted mb-4" data-i18n="profGateDesc">Please sign in to view or update your profile details and password.</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <a href="login.html" class="btn btn-green" data-i18n="navLogin">Login</a>
+          <a href="settings.html" class="btn btn-outline-green" data-i18n="navSettings">Settings</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Profile Shell -->
+  <main id="profShell" class="d-none">
+    <header class="page-hero">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="profile-avatar-circle" id="profAvatarCircle">U</div>
+            <div>
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                <span class="eyebrow mb-0" id="profEyebrow" data-i18n="profUserEyebrow">PERSONAL PROFILE</span>
+                <span class="badge bg-primary" id="profHeroRoleBadge">User</span>
+              </div>
+              <h1 class="mb-1" id="profHeroName">Citizen Profile</h1>
+              <p class="mb-0 small text-muted" id="profHeroEmail"></p>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <a href="user-dashboard.html" id="profBackDashBtn" class="btn btn-outline-green btn-sm">
+              <i class="fa-solid fa-table-columns me-1"></i><span data-i18n="profBackDash">Back to Dashboard</span>
+            </a>
+            <a href="settings.html" class="btn btn-outline-green btn-sm">
+              <i class="fa-solid fa-gear me-1"></i><span data-i18n="navSettings">Settings</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Left Column: Edit Profile + Change Password -->
+          <div class="col-lg-7">
+            <!-- Profile Details Card -->
+            <div class="content-card mb-4">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                  <span class="eyebrow" id="profFormEyebrow" data-i18n="profDetailsEyebrow">ACCOUNT DETAILS</span>
+                  <h2 class="h5 fw-bold mb-0" id="profFormTitle" data-i18n="profDetailsTitle">Personal Profile Information</h2>
+                </div>
+                <span class="badge bg-light text-dark border" id="profRoleReadonlyPill">Role: User</span>
+              </div>
+
+              <div id="profMsg" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+              <form id="profEditForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="profName" class="form-label fw-semibold" id="profNameLbl" data-i18n="profNameLbl">Full / Display Name</label>
+                    <input type="text" id="profName" class="form-control" required minlength="2" maxlength="80">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profEmail" class="form-label fw-semibold" data-i18n="profEmailLbl">Email Address</label>
+                    <input type="email" id="profEmail" class="form-control" required maxlength="120">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profPhone" class="form-label fw-semibold" data-i18n="profPhoneLbl">Mobile Number (Optional)</label>
+                    <input type="tel" id="profPhone" class="form-control" placeholder="+91 98765 43210" maxlength="18">
+                  </div>
+                  <div class="col-md-6" id="profCatWrap">
+                    <label for="profCategory" class="form-label fw-semibold" data-i18n="profCatLbl">Citizen Category</label>
+                    <select id="profCategory" class="form-select">
+                      <option value="General Citizen">General Citizen</option>
+                      <option value="Farmer">Farmer</option>
+                      <option value="Student">Student</option>
+                      <option value="Senior Citizen">Senior Citizen</option>
+                      <option value="Woman">Woman</option>
+                      <option value="Youth / Job Seeker">Youth / Job Seeker</option>
+                      <option value="Small Business / Artisan">Small Business / Artisan</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 d-none" id="profBadgeWrap">
+                    <label for="profAvatarBadge" class="form-label fw-semibold" data-i18n="profBadgeAccentLbl">Admin Avatar Accent</label>
+                    <select id="profAvatarBadge" class="form-select">
+                      <option value="">Forest Green (Default)</option>
+                      <option value="accent-teal">Teal Green</option>
+                      <option value="accent-blue">Royal Blue</option>
+                      <option value="accent-amber">Warm Amber</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profLang" class="form-label fw-semibold" data-i18n="profPrefLangLbl">Preferred Language</label>
+                    <select id="profLang" class="form-select">
+                      <option value="en">English</option>
+                      <option value="te">తెలుగు (Telugu)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" data-i18n="profRoleLbl">Account Role (Read-Only)</label>
+                    <input type="text" id="profRoleField" class="form-control" readonly disabled>
+                  </div>
+                </div>
+
+                <div class="notice mt-3 small py-2" data-i18n="profRoleNote">
+                  <i class="fa-solid fa-shield-halved me-2"></i>Account roles are fixed for security and cannot be changed from profile settings.
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <button type="submit" class="btn btn-green" data-i18n="profSaveBtn">
+                    <i class="fa-solid fa-floppy-disk me-2"></i>Save Changes
+                  </button>
+                  <button type="button" id="profCancelBtn" class="btn btn-outline-green" data-i18n="profCancelBtn">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Change Password Section -->
+            <div class="content-card" id="passwordSection">
+              <span class="eyebrow" data-i18n="profSecEyebrow">ACCOUNT SECURITY</span>
+              <h2 class="h5 fw-bold mb-1" data-i18n="profPwdTitle">Change Password</h2>
+              <p class="small text-muted mb-3" data-i18n="profPwdSubtitle">
+                Verify your current password before setting a new password. Minimum 8 characters recommended with letters, numbers, and symbols.
+              </p>
+
+              <div id="pwdMsg" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+              <form id="profPwdForm" novalidate>
+                <div class="mb-3">
+                  <label for="pwdCurrent" class="form-label fw-semibold" data-i18n="profCurrPwdLbl">Current Password</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="pwdCurrent" class="form-control" required autocomplete="current-password">
+                    <button type="button" class="password-eye-btn" data-toggle-pwd="pwdCurrent" aria-label="Show password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="pwdNew" class="form-label fw-semibold" data-i18n="profNewPwdLbl">New Password</label>
+                    <div class="password-input-wrap">
+                      <input type="password" id="pwdNew" class="form-control" required minlength="8" autocomplete="new-password">
+                      <button type="button" class="password-eye-btn" data-toggle-pwd="pwdNew" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="pwdConfirm" class="form-label fw-semibold" data-i18n="profConfPwdLbl">Confirm New Password</label>
+                    <div class="password-input-wrap">
+                      <input type="password" id="pwdConfirm" class="form-control" required minlength="8" autocomplete="new-password">
+                      <button type="button" class="password-eye-btn" data-toggle-pwd="pwdConfirm" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2 small text-muted">
+                  <span id="pwdStrengthHint" data-i18n="profPwdHint">Minimum 8 characters; combine letters, numbers &amp; symbols.</span>
+                  <span id="pwdLastUpdated" class="fw-semibold"></span>
+                </div>
+
+                <div class="mt-4">
+                  <button type="submit" class="btn btn-green" data-i18n="profUpdatePwdBtn">
+                    <i class="fa-solid fa-key me-2"></i>Update Password
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Role Info, 2FA (Admin), Active Session & Demo Notice -->
+          <div class="col-lg-5">
+            <!-- Admin Two-Factor Future Card (Shown for Admins) -->
+            <div class="content-card mb-4 d-none" id="profAdmin2faCard">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h6 fw-bold mb-0"><i class="fa-solid fa-shield-halved me-2 text-success"></i><span data-i18n="prof2faTitle">Two-Factor Authentication</span></h3>
+                <span class="badge bg-secondary-subtle text-secondary" data-i18n="prof2faBadge">Future Backend Feature</span>
+              </div>
+              <p class="small text-muted mb-0" data-i18n="prof2faDesc">
+                Hardware / OTP two-factor verification for Admin logins will be enabled once server-side authentication is connected. In this frontend demo, admin protection uses password verification.
+              </p>
+            </div>
+
+            <!-- Role Permissions Summary -->
+            <div class="content-card mb-4">
+              <h3 class="h6 fw-bold mb-2"><i class="fa-solid fa-user-check me-2 text-success"></i><span data-i18n="profPermTitle">Role Access &amp; Permissions</span></h3>
+              <ul class="small text-muted ps-3 mb-0" id="profPermList"></ul>
+            </div>
+
+            <!-- Active Sessions Card -->
+            <div class="content-card mb-4">
+              <h3 class="h6 fw-bold mb-2"><i class="fa-solid fa-laptop me-2 text-success"></i><span data-i18n="profSessionTitle">Active Browser Session</span></h3>
+              <div class="p-3 rounded border bg-light-subtle mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong class="small" data-i18n="profThisDevice">Current Browser Session</strong>
+                  <span class="badge bg-success-subtle text-success" data-i18n="profActiveNow">Active Now</span>
+                </div>
+                <div class="small text-muted" id="profSessionMeta"></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="profSignOutBtn" class="btn btn-outline-danger btn-sm">
+                  <i class="fa-solid fa-right-from-bracket me-1"></i><span data-i18n="profSignOutBtn">Sign Out</span>
+                </button>
+                <a href="settings.html" class="btn btn-outline-green btn-sm">
+                  <i class="fa-solid fa-sliders me-1"></i><span data-i18n="profManagePrefsBtn">App Settings</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Frontend Demo Security Note -->
+            <div class="content-card">
+              <h3 class="h6 fw-bold mb-2"><i class="fa-solid fa-circle-info me-2 text-success"></i><span data-i18n="profDemoNoticeTitle">Frontend Demo Storage Notice</span></h3>
+              <p class="small text-muted mb-2" data-i18n="profDemoNoticeText">
+                PrajaMitra currently runs as a static browser application. Profile updates and passwords are saved locally in browser storage rather than a remote server. Never store real banking PINs, Aadhaar numbers, or OTPs here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const gate = document.getElementById("profGate");
+      const shell = document.getElementById("profShell");
+
+      function renderProfilePage() {
+        const session = window.PMAuth ? PMAuth.getSession() : null;
+        if (!session) {
+          gate.classList.remove("d-none");
+          shell.classList.add("d-none");
+          return;
+        }
+        gate.classList.add("d-none");
+        shell.classList.remove("d-none");
+
+        const users = PMAuth.getUsers();
+        const userRec = users.find(u => String(u.email || "").toLowerCase() === String(session.email || "").toLowerCase()) || session;
+        const role = PMAuth.normalizeRole(userRec.role || session.role);
+        const isAdm = role === "admin";
+        const te = (window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "te";
+
+        const roleText = isAdm ? (te ? "అడ్మిన్" : "Admin") : (te ? "యూజర్" : "User");
+        const initials = String(userRec.name || "PM")
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(w => w[0].toUpperCase())
+          .join("") || "PM";
+
+        const avatarEl = document.getElementById("profAvatarCircle");
+        avatarEl.textContent = initials;
+        avatarEl.className = "profile-avatar-circle " + (userRec.avatarBadge || "");
+
+        document.getElementById("profHeroName").textContent = userRec.name || session.name;
+        document.getElementById("profHeroEmail").textContent = userRec.email || session.email;
+
+        const heroRoleBadge = document.getElementById("profHeroRoleBadge");
+        heroRoleBadge.textContent = roleText;
+        heroRoleBadge.className = `badge ${isAdm ? "bg-success" : "bg-primary"}`;
+        document.getElementById("profRoleReadonlyPill").textContent = `${te ? "పాత్ర" : "Role"}: ${roleText}`;
+        document.getElementById("profRoleField").value = isAdm
+          ? (te ? "అడ్మిన్ (నిర్వాహక ఖాతా)" : "Admin (Platform Administrator)")
+          : (te ? "యూజర్ (పౌర ఖాతా)" : "User (Citizen Account)");
+
+        const eyebrowEl = document.getElementById("profEyebrow");
+        const titleEl = document.getElementById("profFormTitle");
+        if (isAdm) {
+          eyebrowEl.textContent = te ? "అడ్మిన్ ప్రొఫైల్" : "ADMIN PROFILE";
+          titleEl.textContent = te ? "నిర్వాహక ఖాతా వివరాలు" : "Administrator Profile Information";
+        } else {
+          eyebrowEl.textContent = te ? "వ్యక్తిగత ప్రొఫైల్" : "PERSONAL PROFILE";
+          titleEl.textContent = te ? "వ్యక్తిగత ప్రొఫైల్ సమాచారం" : "Personal Profile Information";
+        }
+
+        const backDash = document.getElementById("profBackDashBtn");
+        backDash.href = isAdm ? "admin.html" : "user-dashboard.html";
+
+        document.getElementById("profCatWrap").classList.toggle("d-none", isAdm);
+        document.getElementById("profBadgeWrap").classList.toggle("d-none", !isAdm);
+        document.getElementById("profAdmin2faCard").classList.toggle("d-none", !isAdm);
+
+        // Fill form fields
+        document.getElementById("profName").value = userRec.name || "";
+        document.getElementById("profEmail").value = userRec.email || "";
+        document.getElementById("profPhone").value = userRec.phone || "";
+        document.getElementById("profCategory").value = userRec.category || "General Citizen";
+        document.getElementById("profAvatarBadge").value = userRec.avatarBadge || "";
+        document.getElementById("profLang").value = userRec.preferredLang || (window.getCurrentLanguage ? window.getCurrentLanguage() : "en");
+
+        const pwdUpdatedEl = document.getElementById("pwdLastUpdated");
+        if (userRec.passwordUpdatedAt) {
+          const dt = new Date(userRec.passwordUpdatedAt);
+          pwdUpdatedEl.textContent = isNaN(dt.getTime())
+            ? ""
+            : `${te ? "చివరి మార్పు:" : "Updated:"} ${dt.toLocaleDateString()}`;
+        } else {
+          pwdUpdatedEl.textContent = "";
+        }
+
+        // Permissions summary
+        const permList = document.getElementById("profPermList");
+        const items = isAdm
+          ? (te
+              ? [
+                  "సేవలు, పథకాలు, గైడ్‌లు, నోటిఫికేషన్లు మరియు క్యాలెండర్ అప్‌డేట్‌లను నిర్వహించగలరు",
+                  "యూజర్ ఖాతాలు మరియు ఫీడ్‌బ్యాక్ సమీక్షలను నిర్వహించగలరు",
+                  "సొంత అడ్మిన్ ప్రొఫైల్, పాస్‌వర్డ్ మరియు ప్రాధాన్యతలను అప్‌డేట్ చేయగలరు"
+                ]
+              : [
+                  "Manage public services, schemes, guides, notifications, and calendar entries",
+                  "Manage citizen feedback reviews and user directory roles",
+                  "Edit own Admin profile details, password, and display preferences"
+                ])
+          : (te
+              ? [
+                  "సేవ్ చేసిన పథకాలు, గడువు రిమైండర్లు మరియు డాక్యుమెంట్ చెక్‌లిస్ట్‌ను నిర్వహించగలరు",
+                  "ప్రక్రియ అభ్యర్థనలు మరియు ప్లాట్‌ఫారమ్ ఫీడ్‌బ్యాక్ పంపగలరు",
+                  "సొంత ప్రొఫైల్, పాస్‌వర్డ్ మరియు సెట్టింగ్స్ మాత్రమే మార్చగలరు (అడ్మిన్ యాక్సెస్ లేదు)"
+                ]
+              : [
+                  "Manage saved schemes, deadline reminders, and document readiness checklist",
+                  "Submit citizen feedback and review notifications",
+                  "Edit own profile, password, and preferences only (no admin controls)"
+                ]);
+        permList.innerHTML = items.map(t => `<li class="mb-1">${PMAuth.escapeHtml(t)}</li>`).join("");
+
+        const isPersistent = Boolean(localStorage.getItem("pm-session"));
+        document.getElementById("profSessionMeta").innerHTML = `
+          <div><strong>${PMAuth.escapeHtml(userRec.email)}</strong> &bull; ${PMAuth.escapeHtml(roleText)}</div>
+          <div>${isPersistent ? (te ? "లాగిన్ నిలుపుదల: ఈ బ్రౌజర్‌లో సేవ్ చేయబడింది" : "Persistence: Remembered in this browser") : (te ? "లాగిన్ నిలుపుదల: ప్రస్తుత ట్యాబ్ సెషన్ మాత్రమే" : "Persistence: Current browser session only")}</div>
+        `;
+      }
+
+      function showBanner(elId, msg, isOk) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `alert ${isOk ? "alert-success" : "alert-danger"} py-2 px-3 small`;
+        el.classList.remove("d-none");
+      }
+
+      document.getElementById("profEditForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const te = (window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "te";
+        const res = PMAuth.updateProfile({
+          name: document.getElementById("profName").value,
+          email: document.getElementById("profEmail").value,
+          phone: document.getElementById("profPhone").value,
+          category: document.getElementById("profCategory").value,
+          avatarBadge: document.getElementById("profAvatarBadge").value,
+          preferredLang: document.getElementById("profLang").value
+        });
+        if (!res.ok) {
+          showBanner("profMsg", res.error, false);
+          return;
+        }
+        renderProfilePage();
+        showBanner("profMsg", te ? "ప్రొఫైల్ వివరాలు విజయవంతంగా సేవ్ చేయబడ్డాయి." : "Profile updated successfully.", true);
+      });
+
+      document.getElementById("profCancelBtn")?.addEventListener("click", () => {
+        const msgEl = document.getElementById("profMsg");
+        msgEl?.classList.add("d-none");
+        renderProfilePage();
+      });
+
+      document.getElementById("profPwdForm")?.addEventListener("submit", e => {
+        e.preventDefault();
+        const te = (window.getCurrentLanguage ? window.getCurrentLanguage() : "en") === "te";
+        const curr = document.getElementById("pwdCurrent").value;
+        const next = document.getElementById("pwdNew").value;
+        const conf = document.getElementById("pwdConfirm").value;
+
+        if (next !== conf) {
+          showBanner("pwdMsg", te ? "కొత్త పాస్‌వర్డ్ మరియు నిర్ధారణ పాస్‌వర్డ్ సరిపోలలేదు." : "New password and confirmation do not match.", false);
+          return;
+        }
+        const res = PMAuth.changePassword(curr, next);
+        if (!res.ok) {
+          showBanner("pwdMsg", res.error, false);
+          return;
+        }
+        document.getElementById("profPwdForm").reset();
+        renderProfilePage();
+        showBanner("pwdMsg", te ? "మీ పాస్‌వర్డ్ విజయవంతంగా మార్చబడింది." : "Password updated successfully.", true);
+      });
+
+      document.querySelectorAll("[data-toggle-pwd]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.getAttribute("data-toggle-pwd"));
+          if (!input) return;
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+        });
+      });
+
+      document.getElementById("profSignOutBtn")?.addEventListener("click", () => {
+        PMAuth.logout();
+        location.href = "login.html";
+      });
+
+      window.addEventListener("pm-lang-change", renderProfilePage);
+      renderProfilePage();
+    })();
+  </script>
+</body>
+</html>

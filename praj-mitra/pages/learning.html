@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Learning &amp; Cyber Safety | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="lrnEyebrow">LEARN AT YOUR OWN PACE</span>
+      <h1 data-i18n="lrnHeroTitle">Digital skills &amp; cyber safety</h1>
+      <p data-i18n="lrnHeroText">Build everyday confidence with smartphones, online portals, digital payments and scam protection — 16 practical skill modules with saved progress.</p>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-green" data-learn-filter="all" data-i18n="lrnFilterAll">All Modules (16)</button>
+          <button type="button" class="btn btn-sm btn-outline-green" data-learn-filter="basics" data-i18n="lrnFilterBasics">Everyday Skills</button>
+          <button type="button" class="btn btn-sm btn-outline-green" data-learn-filter="services" data-i18n="lrnFilterServices">Digital Services</button>
+          <button type="button" class="btn btn-sm btn-outline-green" data-learn-filter="safety" data-i18n="lrnFilterSafety">Cyber Safety</button>
+        </div>
+        <div class="small fw-semibold" style="color:var(--green);" id="learnProgressText">0 / 16 completed</div>
+      </div>
+
+      <div class="row g-4" id="learningGrid">
+        <div class="col-md-6 col-xl-4" data-topic="basics">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <span class="tag" data-i18n="lrnFilterBasics">EVERYDAY SKILLS</span>
+            <h3 class="mt-2" data-i18n="lrn1Title">Smartphone basics &amp; settings</h3>
+            <p data-i18n="lrn1Desc">Connect safely to Wi-Fi, adjust text size &amp; regional keyboard (తెలుగు), install apps only from official stores, and apply security updates.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn1L1">Enable screen lock (PIN, pattern or fingerprint)</li>
+              <li data-i18n="lrn1L2">Review app permissions before granting camera or contacts</li>
+              <li data-i18n="lrn1L3">Back up important photos and contacts</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="basics">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-envelope"></i></div>
+            <span class="tag" data-i18n="lrnFilterBasics">EVERYDAY SKILLS</span>
+            <h3 class="mt-2" data-i18n="lrn2Title">Email essentials</h3>
+            <p data-i18n="lrn2Desc">Create a personal email address for government applications, attach PDF documents properly, and recognise suspicious spam messages.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn2L1">Always check the sender's full email domain</li>
+              <li data-i18n="lrn2L2">Use clear subject lines and attach readable PDFs</li>
+              <li data-i18n="lrn2L3">Never open unexpected <code>.apk</code> or <code>.zip</code> attachments</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="basics">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-wallet"></i></div>
+            <span class="tag" data-i18n="lrnFilterBasics">DIGITAL PAYMENTS</span>
+            <h3 class="mt-2" data-i18n="lrn3Title">UPI &amp; digital payment safety</h3>
+            <p data-i18n="lrn3Desc">Make daily QR and phone-number payments confidently while protecting your bank account from common payment tricks.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn3L1">Receiving money <strong>never</strong> requires entering your UPI PIN</li>
+              <li data-i18n="lrn3L2">Verify the receiver's registered name before pressing Pay</li>
+              <li data-i18n="lrn3L3">Decline unknown "Collect Money" requests immediately</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="basics">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+            <span class="tag" data-i18n="lrnFilterBasics">EVERYDAY SKILLS</span>
+            <h3 class="mt-2" data-i18n="lrn4Title">Safe browsing &amp; spotting fake sites</h3>
+            <p data-i18n="lrn4Desc">Search effectively online and verify that a government or bank website is genuine before filling any form.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn4L1">Check for <code>https://</code> and official domains like <code>.gov.in</code> or <code>.nic.in</code></li>
+              <li data-i18n="lrn4L2">Avoid sponsored lookalike ads at the top of search results</li>
+              <li data-i18n="lrn4L3">Close pop-ups claiming your phone has a virus</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="services">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-cloud"></i></div>
+            <span class="tag" data-i18n="lrnFilterServices">DIGITAL SERVICES</span>
+            <h3 class="mt-2" data-i18n="lrn5Title">DigiLocker &amp; paperless docs</h3>
+            <p data-i18n="lrn5Desc">Access issued Aadhaar, PAN, Driving Licence and education certificates anytime without carrying originals.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn5L1">Link Aadhaar/mobile to fetch authentic issuer records</li>
+              <li data-i18n="lrn5L2">Share verified document links instead of unverified photos</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener" data-i18n="lrn5Link">Official DigiLocker <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="services">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-mobile-retro"></i></div>
+            <span class="tag" data-i18n="lrnFilterServices">DIGITAL SERVICES</span>
+            <h3 class="mt-2" data-i18n="lrn6Title">Using UMANG &amp; e-governance apps</h3>
+            <p data-i18n="lrn6Desc">Explore how single-window government apps let citizens check EPFO balances, gas bookings, certificates and pension updates.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn6L1">Search services by state or central department</li>
+              <li data-i18n="lrn6L2">Track application IDs from one dashboard</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://web.umang.gov.in/" target="_blank" rel="noopener" data-i18n="lrn6Link">Open UMANG Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="services">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-stethoscope"></i></div>
+            <span class="tag" data-i18n="lrnFilterServices">DIGITAL SERVICES</span>
+            <h3 class="mt-2" data-i18n="lrn7Title">Telemedicine &amp; video calls</h3>
+            <p data-i18n="lrn7Desc">Prepare for online doctor consultations (like eSanjeevani) and family video calls with clear audio, lighting and privacy.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn7L1">Keep prescriptions and ABHA Health ID ready before a call</li>
+              <li data-i18n="lrn7L2">Mute microphone when not speaking and check camera privacy</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://esanjeevani.mohfw.gov.in/" target="_blank" rel="noopener" data-i18n="lrn7Link">eSanjeevani Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="services">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span class="tag" data-i18n="lrnFilterServices">CAREER &amp; SKILLS</span>
+            <h3 class="mt-2" data-i18n="lrn8Title">Free online courses &amp; certificates</h3>
+            <p data-i18n="lrn8Desc">Build job-ready computer, office and digital skills through recognised national learning platforms.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn8L1">Browse free courses on Skill India Digital &amp; SWAYAM</li>
+              <li data-i18n="lrn8L2">Download digital certificates to add to your resume</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://www.skillindiadigital.gov.in/" target="_blank" rel="noopener" data-i18n="lrn8Link">Skill India Digital <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="safety">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-key"></i></div>
+            <span class="tag" data-i18n="lrnFilterSafety">CYBER SAFETY</span>
+            <h3 class="mt-2" data-i18n="lrn9Title">Strong passwords &amp; 2-step login</h3>
+            <p data-i18n="lrn9Desc">Protect your email, DigiLocker and banking accounts so a single leaked password cannot compromise everything.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn9L1">Never reuse the same password across banking and social apps</li>
+              <li data-i18n="lrn9L2">Enable Two-Factor Authentication (2FA) on email accounts</li>
+              <li data-i18n="lrn9L3">Sign out after using shared cyber-cafe computers</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" id="safety" data-topic="safety">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-shield-halved"></i></div>
+            <span class="tag" data-i18n="lrnFilterSafety">CYBER SAFETY</span>
+            <h3 class="mt-2" data-i18n="lrn10Title">Avoiding OTP, KYC &amp; remote-app scams</h3>
+            <p data-i18n="lrn10Desc">Recognise urgent fear tactics used by scammers pretending to be bank staff, electricity boards, or police officials.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn10L1">Never install screen-sharing apps (AnyDesk, TeamViewer) for strangers</li>
+              <li data-i18n="lrn10L2">Banks never ask for OTP, CVV, or PIN over phone or WhatsApp</li>
+              <li data-i18n="lrn10L3">Verify KYC alerts directly inside your official bank app</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener" data-i18n="lrn10Link">Report cybercrime <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="safety">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-user-lock"></i></div>
+            <span class="tag" data-i18n="lrnFilterSafety">CYBER SAFETY</span>
+            <h3 class="mt-2" data-i18n="lrn11Title">Social media privacy &amp; fake job alerts</h3>
+            <p data-i18n="lrn11Desc">Stay alert to fake work-from-home offers, instant loan apps asking for contacts, and public sharing of personal IDs.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn11L1">Never post photos of Aadhaar, PAN, boarding passes or tickets publicly</li>
+              <li data-i18n="lrn11L2">Legitimate jobs never demand a "registration fee" via UPI</li>
+              <li data-i18n="lrn11L3">Lock social media profiles and review unknown friend requests</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="safety">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <span class="tag" data-i18n="lrnFilterSafety">HELPLINE 1930</span>
+            <h3 class="mt-2" data-i18n="lrn12Title">If you suspect a cyber fraud</h3>
+            <p data-i18n="lrn12Desc">Acting within the "golden hour" helps banks freeze fraudulent transfers. Follow these immediate steps if money is debited.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn12L1">Call <strong>1930</strong> immediately for financial cyber fraud reporting</li>
+              <li data-i18n="lrn12L2">Contact your bank's official helpline to block your card/UPI</li>
+              <li data-i18n="lrn12L3">Save transaction IDs, screenshots and scammer numbers for your complaint</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener" data-i18n="lrn12Link">National Cyber Crime Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="basics">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <span class="tag" data-i18n="lrnFilterBasics">EVERYDAY SKILLS</span>
+            <h3 class="mt-2" data-i18n="lrn13Title">Scanning, PDFs &amp; file-size uploads</h3>
+            <p data-i18n="lrn13Desc">Prepare clean photos and PDFs that pass government portal upload limits (often 100 KB–2 MB) without blur.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn13L1">Scan documents on a flat surface in natural daylight</li>
+              <li data-i18n="lrn13L2">Check file format (JPG vs PDF) and file size before uploading</li>
+              <li data-i18n="lrn13L3">Keep copies neatly named in a dedicated "Documents" folder</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="basics">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-keyboard"></i></div>
+            <span class="tag" data-i18n="lrnFilterBasics">LANGUAGE SKILLS</span>
+            <h3 class="mt-2" data-i18n="lrn14Title">Telugu typing &amp; voice input</h3>
+            <p data-i18n="lrn14Desc">Enable Telugu keyboards (తెలుగు కీబోర్డ్) and voice typing on Android or iPhone to search services and write messages comfortably.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn14L1">Add Telugu (Phonetic / ABC→తెలుగు) in phone Keyboard settings</li>
+              <li data-i18n="lrn14L2">Use microphone voice typing for fast hands-free searches</li>
+              <li data-i18n="lrn14L3">Switch between English and Telugu with the globe/spacebar key</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="services">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon gold"><i class="fa-solid fa-building-columns"></i></div>
+            <span class="tag" data-i18n="lrnFilterServices">DIGITAL BANKING</span>
+            <h3 class="mt-2" data-i18n="lrn15Title">Bank limits, alerts &amp; card controls</h3>
+            <p data-i18n="lrn15Desc">Use your bank's official mobile app to stay in control of ATM, online and UPI spending limits.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn15L1">Keep international and unused contactless card features turned off</li>
+              <li data-i18n="lrn15L2">Set sensible daily UPI and debit-card transaction limits</li>
+              <li data-i18n="lrn15L3">Enable SMS &amp; email alerts for every transaction</li>
+            </ul>
+            <div class="checklist mb-0"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4" data-topic="safety">
+          <div class="content-card d-flex flex-column">
+            <div class="service-icon blue"><i class="fa-solid fa-phone-slash"></i></div>
+            <span class="tag" data-i18n="lrnFilterSafety">CYBER SAFETY</span>
+            <h3 class="mt-2" data-i18n="lrn16Title">Spotting "Digital Arrest" &amp; parcel scams</h3>
+            <p data-i18n="lrn16Desc">Know that Indian police, CBI, customs and telecom agencies never conduct arrests or demand money over WhatsApp/Skype video calls.</p>
+            <ul class="flex-grow-1">
+              <li data-i18n="lrn16L1">Hang up immediately on callers threatening "digital arrest" or SIM disconnection</li>
+              <li data-i18n="lrn16L2">Never transfer money to "verify" or "clear" your bank account</li>
+              <li data-i18n="lrn16L3">Report suspect numbers and links on Sanchar Saathi / 1930</li>
+            </ul>
+            <div class="checklist mb-2"><label><input type="checkbox"> <span data-i18n="lrnMarkDone">Mark lesson completed</span></label></div>
+            <a href="https://sancharsaathi.gov.in/" target="_blank" rel="noopener" data-i18n="lrn16Link">Sanchar Saathi Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const cards = document.querySelectorAll("#learningGrid > [data-topic]");
+      const filterButtons = document.querySelectorAll("[data-learn-filter]");
+      const progressText = document.getElementById("learnProgressText");
+      const checks = document.querySelectorAll("#learningGrid .checklist input");
+
+      function updateProgress() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const suffix = (PM_TRANSLATIONS[lang] && PM_TRANSLATIONS[lang].lrnCompletedSuffix) || "completed";
+        const done = [...checks].filter(c => c.checked).length;
+        progressText.textContent = `${done} / ${checks.length} ${suffix}`;
+      }
+
+      checks.forEach(c => c.addEventListener("change", updateProgress));
+      window.addEventListener("pm-lang-change", updateProgress);
+      updateProgress();
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const topic = btn.dataset.learnFilter;
+          filterButtons.forEach(b => {
+            b.classList.toggle("btn-green", b === btn);
+            b.classList.toggle("btn-outline-green", b !== btn);
+          });
+          cards.forEach(card => {
+            card.classList.toggle("d-none", topic !== "all" && card.dataset.topic !== topic);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

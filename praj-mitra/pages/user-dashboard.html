@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | PrajaMitra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sign-in / Role Gate -->
+  <section id="userGate" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="auth-card text-center">
+            <div class="service-icon mx-auto mb-3"><i class="fa-solid fa-user-check"></i></div>
+            <span class="eyebrow" data-i18n="usrGateEyebrow">CITIZEN ACCESS</span>
+            <h1 class="h3 fw-bold mt-2" data-i18n="usrGateTitle">Sign in to open User Dashboard</h1>
+            <p id="userGateMsg" class="text-muted small mb-4" data-i18n="usrGateMsg">
+              View saved favourite schemes, track document checklists, quickly search services &amp; guides, and submit citizen feedback.
+            </p>
+            <div id="userGateActions" class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="login.html" class="btn btn-green" data-i18n="usrGateGoLogin">
+                <i class="fa-solid fa-right-to-bracket me-1"></i>Go to Login
+              </a>
+              <button type="button" id="quickDemoUserBtn" class="btn btn-outline-green" data-i18n="usrGateDemoBtn">
+                <i class="fa-solid fa-wand-magic-sparkles me-1"></i>Demo User Sign In
+              </button>
+              <a href="login.html#register" class="btn btn-outline-secondary" data-i18n="navRegister">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated User Dashboard -->
+  <main id="userShell" class="d-none">
+    <header class="user-welcome-banner">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+          <div>
+            <span class="eyebrow mb-1" data-i18n="usrDashEyebrow">CITIZEN DASHBOARD</span>
+            <h1><span data-i18n="usrWelcomePrefix">Welcome back,</span> <span id="userDisplayName">Citizen</span>!</h1>
+            <p class="small text-muted mb-2" data-i18n="usrDashSub">
+              Your personal space to explore public services, track important dates and manage saved schemes.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge bg-success-subtle text-success px-3 py-2" id="uHeroFavPill">0 Saved Schemes</span>
+              <span class="badge bg-secondary-subtle text-secondary px-3 py-2" id="uHeroNotifPill">0 New Notifications</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 fw-bold" id="userGroupBadge">Citizen</span>
+            <a href="profile.html" class="btn btn-outline-green btn-sm">
+              <i class="fa-regular fa-user me-1"></i><span data-i18n="navProfile">My Profile</span>
+            </a>
+            <a href="settings.html" class="btn btn-outline-green btn-sm">
+              <i class="fa-solid fa-gear me-1"></i><span data-i18n="navSettings">Settings</span>
+            </a>
+            <button type="button" id="userDashLogoutBtn" class="btn btn-outline-green btn-sm" data-i18n="logoutBtn">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section-pad pt-4">
+      <div class="container">
+        <!-- KPI Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mini-icon gold"><i class="fa-solid fa-bookmark"></i></span>
+              </div>
+              <div class="stat-value" id="uKpiFavs">0</div>
+              <div class="stat-label fw-semibold" style="color:var(--ink);" data-i18n="usrKpiFavs">My Saved Schemes</div>
+              <div class="text-muted" style="font-size:0.75rem;" data-i18n="usrKpiFavSub">Schemes bookmarked</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mini-icon"><i class="fa-solid fa-list-check"></i></span>
+              </div>
+              <div class="stat-value" id="uKpiChecks">0/5</div>
+              <div class="stat-label fw-semibold" style="color:var(--ink);" data-i18n="usrKpiChecks">Checklist Progress</div>
+              <div class="text-muted" style="font-size:0.75rem;" data-i18n="usrKpiCheckSub">Documents prepared</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mini-icon blue"><i class="fa-solid fa-bell"></i></span>
+              </div>
+              <div class="stat-value" id="uKpiNotifs">0</div>
+              <div class="stat-label fw-semibold" style="color:var(--ink);" data-i18n="usrKpiNotifs">New Notifications</div>
+              <div class="text-muted" style="font-size:0.75rem;" data-i18n="usrKpiNotifSub">Unread updates</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="mini-icon"><i class="fa-solid fa-comment-dots"></i></span>
+              </div>
+              <div class="stat-value" id="uKpiFeedback">0</div>
+              <div class="stat-label fw-semibold" style="color:var(--ink);" data-i18n="usrKpiFeedback">Feedback Submitted</div>
+              <div class="text-muted" style="font-size:0.75rem;" data-i18n="usrKpiFbSub">Your submissions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Redesigned Quick Citizen Access -->
+        <div class="content-card mb-4">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <span class="eyebrow mb-1" data-i18n="usrQuickEyebrow">QUICK ACCESS</span>
+              <h2 class="h5 fw-bold mb-0" data-i18n="usrQuickTitle">What are you looking for today?</h2>
+            </div>
+            <a href="notifications.html" class="small fw-bold text-decoration-none">
+              <i class="fa-solid fa-bell me-1"></i><span data-i18n="navNotifications">Notifications</span>
+            </a>
+          </div>
+          <form id="uQuickSearchForm" class="search-box mb-3" role="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="uQuickSearch" placeholder="Search schemes, services and guides..." data-i18n-placeholder="usrSearchPh">
+            <button type="submit" class="btn btn-green btn-sm px-3 py-2" data-i18n="searchBtn">Search</button>
+          </form>
+          <div id="uQuickSearchResults" class="search-results mb-3"></div>
+          <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+              <a href="schemes.html" class="user-shortcut-tile">
+                <span class="mini-icon gold"><i class="fa-solid fa-landmark"></i></span>
+                <div>
+                  <strong class="d-block small" data-i18n="usrShortcutSchemes">Explore Schemes</strong>
+                  <span class="text-muted" style="font-size:0.76rem;" data-i18n="usrShortcutSchSub">Find government schemes</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <a href="services.html" class="user-shortcut-tile">
+                <span class="mini-icon"><i class="fa-solid fa-compass"></i></span>
+                <div>
+                  <strong class="d-block small" data-i18n="usrShortcutServices">Find Services</strong>
+                  <span class="text-muted" style="font-size:0.76rem;" data-i18n="usrShortcutSvcSub">Explore public services</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <a href="guides.html" class="user-shortcut-tile">
+                <span class="mini-icon blue"><i class="fa-solid fa-list-check"></i></span>
+                <div>
+                  <strong class="d-block small" data-i18n="usrShortcutGuides">Application Guides</strong>
+                  <span class="text-muted" style="font-size:0.76rem;" data-i18n="usrShortcutGuiSub">Learn how to apply</span>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <a href="calendar.html" class="user-shortcut-tile">
+                <span class="mini-icon"><i class="fa-solid fa-calendar-days"></i></span>
+                <div>
+                  <strong class="d-block small" data-i18n="navCalendar">Scheme Calendar</strong>
+                  <span class="text-muted" style="font-size:0.76rem;" data-i18n="usrShortcutCalSub">Check important dates</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prominent My Deadline Reminders -->
+        <div class="content-card mb-4">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <span class="eyebrow mb-1" data-i18n="calRemEyebrow">TRACKING DATES</span>
+              <h2 class="h5 fw-bold mb-0" data-i18n="calRemTitle">My Deadline Reminders</h2>
+            </div>
+            <a href="calendar.html" class="small fw-bold text-decoration-none">
+              <i class="fa-solid fa-calendar-days me-1"></i><span data-i18n="navCalendar">Scheme Calendar</span>
+            </a>
+          </div>
+          <div id="uRemindersList" class="row g-3"></div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Saved Favourite Schemes -->
+          <div class="col-lg-7">
+            <div class="content-card h-100">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                  <span class="eyebrow mb-1" data-i18n="usrFavEyebrow">FAVOURITES</span>
+                  <h2 class="h5 fw-bold mb-0" data-i18n="usrFavTitle">Saved Favourite Schemes</h2>
+                </div>
+                <a href="schemes.html" class="small fw-bold text-decoration-none" data-i18n="usrBrowseMoreSchemes">
+                  + Browse All Schemes
+                </a>
+              </div>
+              <div id="uFavList" class="d-grid gap-3"></div>
+            </div>
+          </div>
+
+          <!-- Document Checklists Tracker -->
+          <div class="col-lg-5">
+            <div class="content-card h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <div>
+                  <span class="eyebrow mb-1" data-i18n="usrCheckEyebrow">DOCUMENT READINESS</span>
+                  <h2 class="h5 fw-bold mb-0" data-i18n="usrCheckTitle">Document Checklists</h2>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <button type="button" id="resetChecklistBtn" class="btn btn-sm btn-outline-secondary py-0 px-2" data-i18n="usrResetCheckBtn">Reset Checklist</button>
+                  <a href="guides.html" class="small fw-bold text-decoration-none" data-i18n="usrOpenGuides">Guides</a>
+                </div>
+              </div>
+              <div class="mb-2">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted" data-i18n="usrCheckProgLbl">Checklist completion</span>
+                  <strong id="uChecklistPct">0/5 (0%)</strong>
+                </div>
+                <div class="progress" style="height:8px;">
+                  <div id="uChecklistBar" class="progress-bar bg-success" role="progressbar" style="width:0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+              <p class="small text-muted mb-2" data-i18n="usrCheckDesc">
+                Never upload or enter Aadhaar numbers, bank numbers, PINs, or OTPs on this demo site. Requirements differ by scheme — verify on the official portal.
+              </p>
+              <div id="uChecklistBox" class="checklist flex-grow-1 mb-3"></div>
+              <div id="uGuideSyncSummary" class="small text-muted border-top pt-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Share Your Feedback & My Feedback History -->
+        <div class="row g-4 mt-1">
+          <div class="col-lg-5">
+            <div class="content-card h-100">
+              <span class="eyebrow" data-i18n="usrFbEyebrow">FEEDBACK</span>
+              <h2 class="h5 fw-bold mt-1 mb-2" data-i18n="usrFbTitle">Share Your Feedback</h2>
+              <p class="small text-muted mb-3" data-i18n="usrFbDesc">
+                Local browser demonstration: feedback submissions are stored only in this browser and are not delivered to an external server.
+              </p>
+              <div id="uFeedbackAlert" class="alert d-none" role="alert"></div>
+              <form id="uFeedbackForm" novalidate>
+                <div class="mb-3">
+                  <label for="fbCategory" class="form-label" data-i18n="usrFbCatLbl">Topic</label>
+                  <select class="form-select" id="fbCategory">
+                    <option value="Schemes">Government Schemes</option>
+                    <option value="Public Services">Public Services</option>
+                    <option value="Application Guides">Application Guides</option>
+                    <option value="Notifications">Notifications &amp; Deadlines</option>
+                    <option value="Website Suggestion">Website Suggestion</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="fbSubject" class="form-label" data-i18n="usrFbSubLbl">Subject *</label>
+                  <input type="text" class="form-control" id="fbSubject" placeholder="Short summary of your feedback" data-i18n-placeholder="usrFbSubPh" required>
+                </div>
+                <div class="mb-3">
+                  <label for="fbMessage" class="form-label" data-i18n="usrFbMsgLbl">Details *</label>
+                  <textarea class="form-control" id="fbMessage" rows="3" placeholder="Share what we can improve or update (do not enter Aadhaar or bank details)." data-i18n-placeholder="usrFbMsgPh" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-green w-100" data-i18n="usrFbSubmitBtn">
+                  <i class="fa-solid fa-paper-plane me-2"></i>Submit Feedback
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="content-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <span class="eyebrow" data-i18n="usrFbHistEyebrow">MY SUBMISSIONS</span>
+                  <h2 class="h5 fw-bold mb-0 mt-1" data-i18n="usrFbHistTitle">My Feedback History</h2>
+                </div>
+              </div>
+              <div id="uFeedbackList" class="d-grid gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <span>© <span id="year"></span> PrajaMitra</span>
+        <span data-i18n="footerShortDisclaimer">Independent information platform.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/calendar.js"></script>
+  <script src="../js/process-guide-te.js"></script>
+  <script src="../js/process-guide.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      const gateEl = document.getElementById("userGate");
+      const shellEl = document.getElementById("userShell");
+      const session = PMAuth.getSession();
+      const esc = PMAuth.escapeHtml;
+
+      if (!session || PMAuth.isAdmin(session)) {
+        gateEl.classList.remove("d-none");
+        shellEl.classList.add("d-none");
+
+        const msgEl = document.getElementById("userGateMsg");
+        const actionsEl = document.getElementById("userGateActions");
+        if (session && PMAuth.isAdmin(session)) {
+          msgEl.textContent = `You are currently signed in as Admin (${session.name}). Admin controls live in the Admin Dashboard, or switch to the Demo User account below.`;
+          actionsEl.innerHTML = `
+            <a href="admin.html" class="btn btn-green"><i class="fa-solid fa-gauge-high me-1"></i>Open Admin Dashboard</a>
+            <button type="button" id="quickDemoUserBtn" class="btn btn-outline-green"><i class="fa-solid fa-user me-1"></i>Switch to Demo User</button>
+          `;
+        }
+
+        document.getElementById("quickDemoUserBtn")?.addEventListener("click", () => {
+          const res = PMAuth.login("citizen@prajamitra.in", "Citizen@123", true);
+          if (res.ok) location.reload();
+        });
+        return;
+      }
+
+      gateEl.classList.add("d-none");
+      shellEl.classList.remove("d-none");
+
+      const firstName = (session.name || "Citizen").trim().split(/\s+/)[0];
+      document.getElementById("userDisplayName").textContent = firstName;
+      document.getElementById("userGroupBadge").textContent = session.category || "Citizen";
+      document.getElementById("userDashLogoutBtn")?.addEventListener("click", () => {
+        PMAuth.logout();
+        location.href = "login.html";
+      });
+
+      function formatDDMMYYYY(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "").trim());
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || "—");
+      }
+
+      function localizeScheme(s, lang) {
+        if (lang === "te" && window.PM_SCHEME_TE && window.PM_SCHEME_TE[s.id]) {
+          return { ...s, ...window.PM_SCHEME_TE[s.id] };
+        }
+        return s;
+      }
+
+      const personalDocs = [
+        { id: "doc-aadhaar", catEn: "Identity", catTe: "గుర్తింపు", en: "Aadhaar card & active linked mobile (do not enter Aadhaar number here)", te: "ఆధార్ కార్డు & యాక్టివ్ మొబైల్ (ఆధార్ నంబర్ ఇక్కడ నమోదు చేయవద్దు)" },
+        { id: "doc-photo", catEn: "Identity", catTe: "గుర్తింపు", en: "Passport-size photos & DigiLocker PIN set up", te: "పాస్‌పోర్ట్ ఫోటోలు & డిజీలాకర్ పిన్ సిద్ధం" },
+        { id: "doc-bank", catEn: "Bank Documents", catTe: "బ్యాంక్ పత్రాలు", en: "Bank passbook with Aadhaar-seeded DBT status verified at branch", te: "ఆధార్ సీడెడ్ DBT స్టేటస్ ధృవీకరించిన బ్యాంక్ పాస్‌బుక్" },
+        { id: "doc-income", catEn: "Income & Category", catTe: "ఆదాయం & కులం", en: "Valid Income / Caste certificate copy (where required)", te: "చెల్లుబాటు అయ్యే ఆదాయ / కుల ధృవీకరణ పత్రం (అవసరమైన చోట)" },
+        { id: "doc-ration", catEn: "Residence & Household", catTe: "నివాసం & కుటుంబం", en: "Ration card / residence proof & family e-KYC ready", te: "రేషన్ కార్డు / నివాస రుజువు & కుటుంబ e-KYC సిద్ధం" }
+      ];
+
+      function getPersonalChecks() {
+        try {
+          const raw = localStorage.getItem(`pm-user-checks-${session.email.toLowerCase()}`);
+          return raw ? JSON.parse(raw) : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function savePersonalChecks(obj) {
+        localStorage.setItem(`pm-user-checks-${session.email.toLowerCase()}`, JSON.stringify(obj));
+      }
+
+      function renderChecklists() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const state = getPersonalChecks();
+        const box = document.getElementById("uChecklistBox");
+
+        const groups = [];
+        personalDocs.forEach(item => {
+          const gLabel = te ? item.catTe : item.catEn;
+          let g = groups.find(x => x.label === gLabel);
+          if (!g) {
+            g = { label: gLabel, items: [] };
+            groups.push(g);
+          }
+          g.items.push(item);
+        });
+
+        box.innerHTML = groups.map(g => `
+          <div class="checklist-cat-title">${esc(g.label)}</div>
+          ${g.items.map(item => `
+            <label>
+              <input type="checkbox" data-doc-check="${item.id}" ${state[item.id] ? "checked" : ""}>
+              <span>${esc(te ? item.te : item.en)}</span>
+            </label>
+          `).join("")}
+        `).join("");
+
+        let guideChecked = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && /^pm-check-.*guides\.html-\d+$/.test(k) && localStorage.getItem(k) === "1") {
+            guideChecked++;
+          }
+        }
+        const totalDocs = personalDocs.length;
+        const docDone = personalDocs.filter(d => state[d.id]).length;
+        const pct = Math.round((docDone / Math.max(1, totalDocs)) * 100);
+
+        document.getElementById("uKpiChecks").textContent = `${docDone}/${totalDocs}`;
+        const pctEl = document.getElementById("uChecklistPct");
+        const barEl = document.getElementById("uChecklistBar");
+        if (pctEl) pctEl.textContent = te ? `${docDone}/${totalDocs} పూర్తి (${pct}%)` : `${docDone}/${totalDocs} Completed (${pct}%)`;
+        if (barEl) {
+          barEl.style.width = `${pct}%`;
+          barEl.setAttribute("aria-valuenow", String(pct));
+        }
+
+        document.getElementById("uGuideSyncSummary").innerHTML = te
+          ? `<i class="fa-solid fa-circle-check text-success me-1"></i>ప్రధాన పత్రాలు: <strong>${docDone}/${totalDocs}</strong> • గైడ్స్ పేజీ చెక్‌లిస్ట్‌లు: <strong>${guideChecked}</strong> పూర్తి`
+          : `<i class="fa-solid fa-circle-check text-success me-1"></i>Core documents: <strong>${docDone}/${totalDocs}</strong> • How-to Guides ticks: <strong>${guideChecked}</strong> completed`;
+      }
+
+      document.getElementById("uChecklistBox").addEventListener("change", e => {
+        const inp = e.target.closest("[data-doc-check]");
+        if (!inp) return;
+        const state = getPersonalChecks();
+        state[inp.dataset.docCheck] = inp.checked;
+        savePersonalChecks(state);
+        renderChecklists();
+      });
+
+      document.getElementById("resetChecklistBtn")?.addEventListener("click", () => {
+        savePersonalChecks({});
+        renderChecklists();
+      });
+
+      function renderFavourites() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const favIds = PMAuth.getFavourites(session.email);
+        const allSchemes = getSchemes();
+        const favSchemes = allSchemes.filter(s => favIds.includes(s.id));
+
+        document.getElementById("uKpiFavs").textContent = favSchemes.length;
+        const heroFavEl = document.getElementById("uHeroFavPill");
+        if (heroFavEl) heroFavEl.textContent = te ? `${favSchemes.length} సేవ్ చేసిన పథకాలు` : `${favSchemes.length} Saved Schemes`;
+
+        const listEl = document.getElementById("uFavList");
+        if (!favSchemes.length) {
+          listEl.innerHTML = `
+            <div class="p-3 rounded-3 border text-center text-muted">
+              <p class="mb-2">${te ? "ఇంకా ఏ పథకాలు సేవ్ చేయలేదు." : "You have not saved any favourite schemes yet."}</p>
+              <a href="schemes.html" class="btn btn-sm btn-green">${te ? "పథకాలను చూడండి" : "Browse Schemes"}</a>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = favSchemes.map(s => {
+          const loc = localizeScheme(s, lang);
+          const verFmt = formatDDMMYYYY(s.verifiedAt || "2026-11-26");
+          return `
+            <div class="p-3 rounded-3 border">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <div>
+                  <h3 class="h6 fw-bold mb-0">${esc(loc.title)}</h3>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-success-subtle text-success">${esc(loc.group)}</span>
+                  <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" data-remove-fav="${esc(s.id)}" data-scheme-title="${esc(loc.title)}" title="${te ? "సేవ్ నుండి తొలగించు" : "Remove from saved"}">
+                    <i class="fa-solid fa-bookmark text-success me-1"></i>${te ? "సేవ్ అయింది" : "Saved"}
+                  </button>
+                </div>
+              </div>
+              <p class="small text-muted mb-1">${esc(loc.desc)}</p>
+              <div class="text-muted mb-2" style="font-size:0.75rem;">
+                <i class="fa-solid fa-circle-check text-success me-1"></i>${te ? "సమాచారం చివరిగా ధృవీకరించబడింది" : "Information last verified"}: ${esc(verFmt)}
+              </div>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+                <button type="button" class="btn btn-sm btn-green" data-open-scheme="${esc(s.id)}">
+                  <i class="fa-solid fa-eye me-1"></i>${te ? "వివరాలు చూడండి" : "View Details"}
+                </button>
+                <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="small fw-bold" style="color:var(--green2);">
+                  ${te ? "అధికారిక పోర్టల్" : "Official Portal"} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("uFavList").addEventListener("click", e => {
+        const remBtn = e.target.closest("[data-remove-fav]");
+        if (remBtn) {
+          const title = remBtn.dataset.schemeTitle || "this scheme";
+          const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+          const ok = window.confirm(
+            lang === "te"
+              ? `"${title}" ని మీ సేవ్ చేసిన పథకాల నుండి తొలగించాలా?`
+              : `Remove "${title}" from your saved schemes?`
+          );
+          if (!ok) return;
+          PMAuth.toggleFavourite(remBtn.dataset.removeFav, session.email);
+          renderFavourites();
+          return;
+        }
+        const guideBtn = e.target.closest("[data-open-scheme]");
+        if (guideBtn) {
+          const schemeObj = getSchemes().find(s => s.id === guideBtn.dataset.openScheme);
+          if (schemeObj) {
+            const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+            PMProcessGuide.openSchemeGuide(localizeScheme(schemeObj, lang));
+          }
+        }
+      });
+
+      function renderFeedbackList() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const all = PMAuth.getFeedback();
+        const mine = all.filter(f => f.userEmail && f.userEmail.toLowerCase() === session.email.toLowerCase());
+        document.getElementById("uKpiFeedback").textContent = mine.length;
+
+        const out = document.getElementById("uFeedbackList");
+        if (!mine.length) {
+          out.innerHTML = `<p class="text-muted small mb-0">${te ? "మీరు ఇంకా ఎలాంటి ఫీడ్‌బ్యాక్ పంపలేదు." : "No feedback submitted yet. Use the form on the left to share suggestions."}</p>`;
+          return;
+        }
+
+        out.innerHTML = mine.map(f => {
+          const rawSt = f.status || "New";
+          const label = rawSt === "New"
+            ? (te ? "సమర్పించబడింది" : "Submitted")
+            : rawSt === "Reviewed"
+              ? (te ? "సమీక్షించబడింది" : "Reviewed")
+              : (te ? "పరిష్కరించబడింది" : "Resolved");
+          const badgeCls = rawSt === "Resolved" ? "bg-success" : (rawSt === "Reviewed" ? "bg-primary" : "bg-secondary");
+          return `
+            <div class="p-3 rounded-3 border">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                <strong>${esc(f.subject)}</strong>
+                <span class="badge ${badgeCls}">${esc(label)}</span>
+              </div>
+              <div class="small text-muted mb-1">${esc(f.category)} &bull; ${esc(formatDDMMYYYY(f.createdAt))}</div>
+              <p class="small mb-0">${esc(f.message)}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("uFeedbackForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const alertEl = document.getElementById("uFeedbackAlert");
+        const res = PMAuth.submitFeedback({
+          category: document.getElementById("fbCategory").value,
+          subject: document.getElementById("fbSubject").value,
+          message: document.getElementById("fbMessage").value
+        });
+        if (!res.ok) {
+          alertEl.className = "alert alert-danger";
+          alertEl.textContent = res.error;
+          alertEl.classList.remove("d-none");
+          return;
+        }
+        e.target.reset();
+        alertEl.className = "alert alert-success";
+        alertEl.textContent = "Feedback saved locally in your browser demo!";
+        alertEl.classList.remove("d-none");
+        renderFeedbackList();
+      });
+
+      const qForm = document.getElementById("uQuickSearchForm");
+      const qInput = document.getElementById("uQuickSearch");
+      const qOut = document.getElementById("uQuickSearchResults");
+      function runDashboardSearch() {
+        const q = qInput.value.trim().toLowerCase();
+        if (!q) { qOut.innerHTML = ""; return; }
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const svcs = getServices().map(s => ({ kind: lang === "te" ? "సేవ" : "Service", title: s.title, sub: s.category, href: "services.html", hay: `${s.title} ${s.category} ${s.desc}` }));
+        const schs = getSchemes().map(s => {
+          const loc = localizeScheme(s, lang);
+          return { kind: lang === "te" ? "పథకం" : "Scheme", title: loc.title, sub: loc.group, href: "schemes.html", hay: `${s.title} ${s.group} ${s.desc} ${loc.title} ${loc.group} ${loc.desc}` };
+        });
+        const hits = [...svcs, ...schs].filter(x => x.hay.toLowerCase().includes(q)).slice(0, 6);
+        qOut.innerHTML = hits.length
+          ? hits.map(h => `
+              <div class="search-result-item">
+                <a class="search-result-main" href="${h.href}">
+                  <span class="search-kind-badge">${esc(h.kind)}</span>
+                  <span><strong>${esc(h.title)}</strong> <small class="text-muted ms-1">— ${esc(h.sub)}</small></span>
+                </a>
+              </div>
+            `).join("")
+          : `<div class="search-empty">${lang === "te" ? "సరిపోయే సేవలు లేదా పథకాలు దొరకలేదు." : "No matching services or schemes found."}</div>`;
+      }
+      qInput?.addEventListener("input", runDashboardSearch);
+      qForm?.addEventListener("submit", e => {
+        e.preventDefault();
+        runDashboardSearch();
+      });
+
+      function renderReminders() {
+        const out = document.getElementById("uRemindersList");
+        if (!out || typeof PMCalendar === "undefined") return;
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const ids = PMCalendar.getReminders(session.email);
+        const all = PMCalendar.getEvents().map(e => PMCalendar.localizeEvent(e, lang));
+        const saved = all.filter(e => ids.includes(e.id));
+        if (!saved.length) {
+          out.innerHTML = `<div class="col-12"><p class="text-muted small mb-0">${te ? "ఇంకా ఏ క్యాలెండర్ రిమైండర్లు లేవు. పథకాల క్యాలెండర్‌లో గడువుపై 'రిమైండర్ పెట్టు' క్లిక్ చేయండి." : "No deadline reminders set yet. Open the Scheme Calendar to add a reminder."}</p></div>`;
+          return;
+        }
+        const refDate = new Date("2026-11-28T00:00:00");
+        out.innerHTML = saved.map(ev => {
+          const tp = PMCalendar.getTypeInfo(ev.type);
+          const fmt = formatDDMMYYYY(ev.date);
+          let remStatus = "";
+          let remBadge = "app-st-ongoing";
+          const evDt = new Date(`${ev.date}T00:00:00`);
+          if (!Number.isNaN(evDt.getTime())) {
+            const diffDays = Math.round((evDt - refDate) / 86400000);
+            if (ev.isDemo) {
+              remStatus = te ? "నమూనా తేదీ" : "Sample date";
+              remBadge = "app-st-unannounced";
+            } else if (diffDays < 0) {
+              remStatus = te ? "గడువు ముగిసింది" : "Past date";
+              remBadge = "app-st-closed";
+            } else if (diffDays <= 21) {
+              remStatus = te ? `${diffDays} రోజులు మిగిలాయి • గడువు సమీపంలో` : `${diffDays} days left • Deadline approaching`;
+              remBadge = "app-st-closing";
+            } else {
+              remStatus = te ? `${diffDays} రోజులు మిగిలాయి • రాబోయేది` : `${diffDays} days left • Upcoming`;
+              remBadge = "app-st-open";
+            }
+          }
+          return `
+            <div class="col-md-6">
+              <div class="p-3 rounded-3 border h-100">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                  <span class="notif-cat-pill ${esc(tp.badgeClass)}">${esc(te ? tp.te : tp.en)}</span>
+                  <span class="app-status-pill ${esc(remBadge)}">${esc(remStatus)}</span>
+                </div>
+                <div class="fw-bold small mb-1">${esc(ev.displayTitle)}</div>
+                <div class="small text-muted mb-2"><i class="fa-regular fa-calendar me-1"></i>${te ? "తేదీ" : "Date"}: <strong>${esc(fmt)}</strong></div>
+                <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
+                  <a href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer" class="small fw-bold" style="color:var(--green2);">${te ? "అధికారిక పోర్టల్" : "Official Portal"} <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+                  <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-rem-remove="${esc(ev.id)}">${te ? "రిమైండర్ తొలగించు" : "Remove Reminder"}</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("uRemindersList")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-rem-remove]");
+        if (!btn || typeof PMCalendar === "undefined") return;
+        PMCalendar.toggleReminder(btn.dataset.remRemove, session.email);
+        renderReminders();
+      });
+
+      function refreshAll() {
+        const unread = window.PMNotifications ? PMNotifications.getUnreadCount() : 0;
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        document.getElementById("uKpiNotifs").textContent = unread;
+        const heroNotifEl = document.getElementById("uHeroNotifPill");
+        if (heroNotifEl) heroNotifEl.textContent = lang === "te" ? `${unread} చదవని అప్‌డేట్లు` : `${unread} Unread Updates`;
+        renderFavourites();
+        renderChecklists();
+        renderFeedbackList();
+        renderReminders();
+      }
+
+      window.addEventListener("pm-lang-change", refreshAll);
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

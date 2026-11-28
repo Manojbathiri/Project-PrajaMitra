@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrajaMitra helps citizens understand public services, government schemes and digital safety in Telugu and English.">
+  <title>PrajaMitra | Government Services, Made Easier to Understand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <span class="brand-mark"><img src="logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        </a>
+      </div>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <button id="languageToggle" class="btn btn-outline-green btn-sm">తెలుగు</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <span class="eyebrow"><i class="fa-solid fa-handshake-angle me-2"></i><span data-i18n="heroEyebrow">INFORMATION • ACCESS • EMPOWERMENT</span></span>
+            <h1 data-i18n="heroTitle">Government Services, <span>Made Easier to Understand.</span></h1>
+            <p class="hero-copy" data-i18n="heroText">Explore government schemes, understand application procedures, and find useful public-service information in Telugu and English.</p>
+            <form id="searchForm" class="hero-search" role="search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="siteSearch" type="search" placeholder="Search government schemes, services, documents..." data-i18n-placeholder="searchPlaceholder" aria-label="Search">
+              <button class="btn btn-green" type="submit" data-i18n="searchBtn">Search</button>
+            </form>
+            <div class="popular-searches-row" aria-label="Popular searches">
+              <span class="popular-searches-label" data-i18n="popSearchesLbl">POPULAR SEARCHES</span>
+              <button type="button" class="popular-chip" data-quick-search="PM-KISAN" data-i18n="popQ1">PM-KISAN</button>
+              <button type="button" class="popular-chip" data-quick-search="Scholarship" data-i18n="popQ2">Scholarships</button>
+              <button type="button" class="popular-chip" data-quick-search="Pension" data-i18n="popQ3">Pension</button>
+              <button type="button" class="popular-chip" data-quick-search="Certificate" data-i18n="popQ4">Certificates</button>
+              <button type="button" class="popular-chip" data-quick-search="Farmer" data-i18n="popQ5">Farmer Services</button>
+            </div>
+            <div id="searchResults" class="search-results mt-2" aria-live="polite"></div>
+            <div class="hero-actions">
+              <a class="btn btn-green btn-lg" href="pages/services.html" data-i18n="exploreBtn">Browse Public Services <i class="fa-solid fa-arrow-right ms-2"></i></a>
+              <a class="btn btn-outline-green btn-lg" href="pages/schemes.html" data-i18n="schemesBtn">Explore Government Schemes</a>
+            </div>
+            <p class="trust-note"><i class="fa-solid fa-circle-info me-2"></i><span data-i18n="disclaimer">Independent public information platform. Not affiliated with any government department.</span></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="audienceEyebrow">MADE FOR EVERY CITIZEN</span><h2 data-i18n="audienceTitle">Find Services by Category</h2><p data-i18n="audienceText">Start with the public-service category most relevant to your needs.</p></div><a href="pages/services.html" class="text-link" data-i18n="viewAll">View all services <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
+        <div class="row g-4">
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#farmers"><span class="audience-icon"><i class="fa-solid fa-wheat-awn"></i></span><h3 data-i18n="farmers">Farmers</h3><p data-i18n="farmersSub">Agriculture schemes and support</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#students"><span class="audience-icon blue"><i class="fa-solid fa-user-graduate"></i></span><h3 data-i18n="students">Students</h3><p data-i18n="studentsSub">Scholarships and education</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#women"><span class="audience-icon rose"><i class="fa-solid fa-hands-holding-circle"></i></span><h3 data-i18n="women">Women</h3><p data-i18n="womenSub">Welfare and empowerment</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#senior"><span class="audience-icon gold"><i class="fa-solid fa-person-cane"></i></span><h3 data-i18n="seniors">Senior Citizens</h3><p data-i18n="seniorsSub">Pension and social support</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#identity"><span class="audience-icon"><i class="fa-solid fa-id-card"></i></span><h3 data-i18n="catIdentity">Identity &amp; Certificates</h3><p data-i18n="catIdentitySub">Aadhaar, PAN, Voter ID &amp; Passport</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#epfo"><span class="audience-icon blue"><i class="fa-solid fa-briefcase"></i></span><h3 data-i18n="catJobs">Youth &amp; Digital Skills</h3><p data-i18n="catJobsSub">Employment, e-Shram &amp; MSME</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad soft-bg">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="homeSchEyebrow">FEATURED WELFARE SUPPORT</span><h2 data-i18n="homeSchTitle">Popular Government Schemes</h2><p data-i18n="homeSchText">Explore verified scheme details, benefits, eligibility, and official links.</p></div><a href="pages/schemes.html" class="text-link" data-i18n="allSchemesLink">All schemes <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
+        <div class="row g-4" id="homePopularSchemes"></div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="homeUpdEyebrow">NOTIFICATIONS &amp; CALENDAR</span><h2 data-i18n="homeUpdTitle">Latest Government Updates</h2><p data-i18n="homeUpdText">Recent application start dates, approaching deadlines, and public-service notices.</p></div><a href="pages/notifications.html" class="text-link" data-i18n="allUpdatesLink">All updates <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
+        <div class="row g-4" id="homeLatestUpdates"></div>
+      </div>
+    </section>
+
+    <section class="section-pad soft-bg">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="popularEyebrow">QUICK ACCESS</span><h2 data-i18n="popularTitle">Popular service guides</h2><p data-i18n="popularText">Clear explanations to help you take the next step.</p></div><a href="pages/guides.html" class="text-link" data-i18n="allGuides">All guides <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon"><i class="fa-solid fa-id-card"></i></div><span class="tag" data-i18n="homeCard1Tag">IDENTITY</span><h3 data-i18n="homeCard1Title">Aadhaar information</h3><p data-i18n="homeCard1Desc">Understand update options, required documents and official support channels.</p><a href="pages/guides.html#aadhaar" data-i18n="readGuide">Read guide <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon blue"><i class="fa-solid fa-file-lines"></i></div><span class="tag" data-i18n="homeCard2Tag">CERTIFICATES</span><h3 data-i18n="homeCard2Title">Income certificate</h3><p data-i18n="homeCard2Desc">Learn about common requirements and where to find application information.</p><a href="pages/guides.html#income" data-i18n="readGuide">Read guide <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon gold"><i class="fa-solid fa-graduation-cap"></i></div><span class="tag" data-i18n="homeCard3Tag">EDUCATION</span><h3 data-i18n="homeCard3Title">Scholarship information</h3><p data-i18n="homeCard3Desc">Explore scholarship resources and prepare before applying.</p><a href="pages/schemes.html#education" data-i18n="exploreSchemesLink">Explore schemes <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="learning-banner">
+          <div><span class="eyebrow light" data-i18n="learnEyebrow">BUILD YOUR DIGITAL CONFIDENCE</span><h2 data-i18n="learnTitle">Feel more confident online.</h2><p data-i18n="learnText">Learn smartphone basics, online payments safety, email and useful digital tools at your own pace.</p><a href="pages/learning.html" class="btn btn-light-green" data-i18n="learnBtn">Visit Digital Learning Centre <i class="fa-solid fa-arrow-right ms-2"></i></a></div>
+          <div class="learning-graphic"><i class="fa-solid fa-shield-halved"></i><span><i class="fa-solid fa-mobile-screen-button"></i></span><b data-i18n="learnGraphicText">Digital skills<br>for everyone</b></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-5"><a class="footer-brand" href="index.html"><span class="brand-mark"><img src="logo.png" alt="PrajaMitra logo" class="brand-logo"></span> PrajaMitra <small>ప్రజామిత్ర</small></a><p class="footer-copy" data-i18n="footerTagline">Making public information easier to understand and access for every citizen.</p></div><div class="col-6 col-lg-2"><h4 data-i18n="footerExplore">Explore</h4><a href="pages/services.html" data-i18n="navServices">Services</a><a href="pages/schemes.html" data-i18n="navSchemes">Schemes</a><a href="pages/notifications.html" data-i18n="navNotifications">Notifications</a><a href="pages/guides.html" data-i18n="navGuides">How-to Guides</a></div><div class="col-6 col-lg-2"><h4 data-i18n="footerLearn">Learn</h4><a href="pages/learning.html" data-i18n="navLearning">Digital Learning</a><a href="pages/learning.html#safety" data-i18n="footerCyber">Cyber Safety</a><a href="pages/login.html" data-i18n="footerCitizenLogin">Citizen Login</a></div><div class="col-lg-3"><h4 data-i18n="footerNoteTitle">Important note</h4><p class="footer-copy small" data-i18n="footerNoteBody">PrajaMitra is an independent information project. Always confirm current rules and applications through the linked official government portal.</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> PrajaMitra. <span data-i18n="footerRights">All rights reserved.</span></span><span data-i18n="footerMotto">Built for information • access • empowerment</span></div></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/notifications.js"></script><script src="js/i18n.js"></script><script src="js/main.js"></script>
+  <script>
+    (function () {
+      const esc = window.PMAuth ? PMAuth.escapeHtml : (s => String(s || ""));
+      function renderHomeDynamic() {
+        const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
+        const te = lang === "te";
+        const schWrap = document.getElementById("homePopularSchemes");
+        if (schWrap && typeof getSchemes === "function") {
+          const picks = getSchemes().filter(s => ["sch-1", "sch-3", "sch-8", "sch-13"].includes(s.id));
+          schWrap.innerHTML = picks.map(s => {
+            const loc = (te && window.PM_SCHEME_TE && window.PM_SCHEME_TE[s.id]) ? { ...s, ...window.PM_SCHEME_TE[s.id] } : s;
+            return `
+              <div class="col-md-6 col-lg-3">
+                <article class="service-card d-flex flex-column">
+                  <span class="tag">${esc((loc.group || "").toUpperCase())}</span>
+                  <h3 class="mt-2">${esc(loc.title)}</h3>
+                  <p class="flex-grow-1">${esc(loc.desc)}</p>
+                  <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
+                    <a href="pages/schemes.html">${te ? "వివరాలు" : "Process & Details"} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${te ? "అధికారిక మూలం" : "Official Source"}"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                  </div>
+                </article>
+              </div>
+            `;
+          }).join("");
+        }
+
+        const updWrap = document.getElementById("homeLatestUpdates");
+        if (updWrap && typeof PMNotifications !== "undefined") {
+          const items = PMNotifications.getPublished().slice(0, 3);
+          updWrap.innerHTML = items.map(n => {
+            const loc = PMNotifications.localizeNotif(n, lang);
+            const cat = PMNotifications.getCategoryInfo(n.category);
+            const appSt = PMNotifications.getApplicationStatusInfo ? PMNotifications.getApplicationStatusInfo(n) : null;
+            return `
+              <div class="col-md-6 col-lg-4">
+                <article class="content-card d-flex flex-column">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <span class="notif-cat-pill ${esc(cat.badgeClass)}">${esc(te ? cat.te : cat.en)}</span>
+                    ${appSt ? `<span class="app-status-pill ${esc(appSt.badgeClass)}">${esc(te ? appSt.te : appSt.en)}</span>` : ""}
+                  </div>
+                  <h3 class="h6 fw-bold">${esc(loc.displayTitle)}</h3>
+                  <p class="small flex-grow-1 mb-2">${esc(loc.displayDesc)}</p>
+                  <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top small">
+                    <a href="pages/notifications.html">${te ? "నోటిఫికేషన్లు" : "Read Update"} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    <a href="pages/calendar.html">${te ? "క్యాలెండర్" : "Calendar"}</a>
+                  </div>
+                </article>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      window.addEventListener("pm-lang-change", renderHomeDynamic);
+      renderHomeDynamic();
+    })();
+  </script>
+</body>
+</html>
