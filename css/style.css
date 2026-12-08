@@ -1151,13 +1151,13 @@ body.dark .pm-cal-event-card {
 .hero-section {
   background:
     linear-gradient(90deg, rgba(244, 248, 245, 0.98) 0%, rgba(244, 248, 245, 0.94) 32%, rgba(244, 248, 245, 0.76) 49%, rgba(244, 248, 245, 0.18) 72%, rgba(244, 248, 245, 0) 100%),
-    url("../background image.png") center / cover no-repeat;
+    url("../backgroung image.png") center / cover no-repeat;
   padding: 64px 0 58px;
 }
 body.dark .hero-section {
   background:
     linear-gradient(90deg, rgba(21, 37, 29, 0.96) 0%, rgba(21, 37, 29, 0.9) 36%, rgba(21, 37, 29, 0.7) 58%, rgba(21, 37, 29, 0.32) 100%),
-    url("../background image.png") center / cover no-repeat;
+    url("../backgroung image.png") center / cover no-repeat;
 }
 .hero-section h1 {
   font-size: clamp(2.25rem, 4.1vw, 3.55rem);
