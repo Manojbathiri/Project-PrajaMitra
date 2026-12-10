@@ -707,6 +707,7 @@ body.dark .drawer-link.active {
 /* Full-screen layout across all pages */
 html, body {
   min-height: 100vh;
+  overflow-x: clip;
 }
 body {
   display: flex;
@@ -718,8 +719,8 @@ main {
 .container {
   max-width: 100% !important;
   width: 100%;
-  padding-left: clamp(16px, 3vw, 48px);
-  padding-right: clamp(16px, 3vw, 48px);
+  padding-left: clamp(14px, 3vw, 48px);
+  padding-right: clamp(14px, 3vw, 48px);
 }
 .admin-shell {
   flex: 1 0 auto;
@@ -1150,14 +1151,32 @@ body.dark .pm-cal-event-card {
 }
 .hero-section {
   background:
-    linear-gradient(90deg, rgba(244, 248, 245, 0.98) 0%, rgba(244, 248, 245, 0.94) 32%, rgba(244, 248, 245, 0.76) 49%, rgba(244, 248, 245, 0.18) 72%, rgba(244, 248, 245, 0) 100%),
-    url("../backgroung image.png") center / cover no-repeat;
+    linear-gradient(90deg, rgba(244, 248, 245, 0.99) 0%, rgba(244, 248, 245, 0.95) 38%, rgba(244, 248, 245, 0.78) 54%, rgba(244, 248, 245, 0.18) 72%, rgba(244, 248, 245, 0) 92%),
+    url("../backgroung image.png") left center / cover no-repeat;
   padding: 64px 0 58px;
 }
 body.dark .hero-section {
   background:
-    linear-gradient(90deg, rgba(21, 37, 29, 0.96) 0%, rgba(21, 37, 29, 0.9) 36%, rgba(21, 37, 29, 0.7) 58%, rgba(21, 37, 29, 0.32) 100%),
-    url("../backgroung image.png") center / cover no-repeat;
+    linear-gradient(90deg, rgba(21, 37, 29, 0.97) 0%, rgba(21, 37, 29, 0.92) 40%, rgba(21, 37, 29, 0.74) 58%, rgba(21, 37, 29, 0.3) 82%),
+    url("../backgroung image.png") left center / cover no-repeat;
+}
+.hero-mobile-visual {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #d5e4da;
+  background: #eaf5ee;
+  box-shadow: 0 12px 28px rgba(22, 78, 59, 0.08);
+}
+.hero-mobile-visual img {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 42vw, 290px);
+  object-fit: cover;
+  object-position: 80% center;
+}
+body.dark .hero-mobile-visual {
+  border-color: #30483b;
+  background: #172a20;
 }
 .hero-section h1 {
   font-size: clamp(2.25rem, 4.1vw, 3.55rem);
@@ -1831,4 +1850,281 @@ body.dark .segmented-btn.active {
   color: var(--muted);
   padding: 4px 6px;
   cursor: pointer;
+}
+
+/* Shared icon circle used on Profile & Settings */
+.icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--light);
+  color: var(--green2);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+body.dark .icon-circle {
+  background: #223b2e;
+  color: #5eead4;
+}
+
+/* Navbar single-row alignment & dark mode button contrast */
+.navbar > .container {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.navbar-brand {
+  margin-right: 0;
+  min-width: 0;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+.navbar-brand > span:last-child {
+  min-width: 0;
+}
+.navbar-brand strong,
+.navbar-brand small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navbar .ms-auto {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+#languageToggle {
+  white-space: nowrap;
+}
+body.dark .icon-btn {
+  background: #223b2e;
+  color: #d8eee0;
+}
+body.dark .icon-btn:hover {
+  background: #2c4c3b;
+  color: #ffffff;
+}
+body.dark .btn-outline-green {
+  border-color: #3f6651;
+  color: #d8eee0;
+}
+body.dark .btn-outline-green:hover {
+  background: #223b2e;
+  border-color: #5eead4;
+  color: #ffffff;
+}
+
+/* Tablet & Mobile Responsive Refinements */
+@media (max-width: 991px) {
+  .hero-section {
+    background: radial-gradient(circle at 88% 12%, #e5f2e8 0, transparent 36%), linear-gradient(135deg, #f8fbf8, #f0f7f1);
+    padding: 40px 0 36px;
+  }
+  /* The desktop artwork contains its own labels, so keep it out of the
+     mobile reading flow where it competes with the live hero content. */
+  .hero-mobile-visual {
+    display: none;
+  }
+  body.dark .hero-section {
+    background: linear-gradient(135deg, #1a3024, #20392b);
+  }
+  .hero-section h1 {
+    max-width: 100%;
+  }
+  .hero-copy,
+  .hero-search,
+  .popular-searches-row {
+    max-width: 100%;
+  }
+  .admin-nav-section {
+    width: 100%;
+    flex-basis: 100%;
+    padding: 8px 4px 2px;
+  }
+  .page-hero {
+    padding: 42px 0;
+  }
+  .page-hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+  }
+}
+
+@media (max-width: 575px) {
+  .navbar {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+  .navbar > .container {
+    gap: 6px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .navbar > .container > div:first-child {
+    gap: 8px !important;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .navbar > .container > .ms-auto {
+    gap: 6px !important;
+  }
+  .menu-bars-btn {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .navbar-brand {
+    font-size: 1rem;
+    gap: 6px !important;
+  }
+  .navbar-brand small {
+    font-size: 0.65rem;
+    margin-top: 2px;
+  }
+  #languageToggle {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    min-height: 34px;
+  }
+  .navbar .icon-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.92rem;
+  }
+  .notif-bell-wrap {
+    position: static;
+  }
+  .notif-dropdown {
+    position: fixed !important;
+    top: 60px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    left: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    margin-top: 0 !important;
+  }
+  .search-result-main,
+  .search-result-main > span:last-child {
+    min-width: 0;
+  }
+  .page-hero h1,
+  .page-hero p {
+    overflow-wrap: anywhere;
+  }
+  .hero-section {
+    padding: 28px 0 30px;
+  }
+  .hero-section h1 {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+    letter-spacing: -0.9px;
+  }
+  .hero-copy {
+    font-size: 0.98rem;
+    margin: 14px 0 18px;
+  }
+  .hero-search {
+    min-height: 50px;
+    padding: 6px 6px 6px 12px;
+    gap: 8px;
+  }
+  .hero-search .btn {
+    padding: 8px 13px;
+    font-size: 0.85rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 0.88rem;
+  }
+  .popular-searches-label {
+    width: 100%;
+    margin-right: 0;
+  }
+  .audience-card {
+    min-height: 155px;
+    padding: 16px;
+  }
+  .audience-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+  .card-arrow {
+    right: 14px;
+    top: 16px;
+  }
+  .audience-card h3 {
+    font-size: 0.94rem;
+  }
+  .audience-card p {
+    font-size: 0.78rem;
+  }
+  .pm-cal-weekdays,
+  .pm-cal-grid {
+    gap: 4px;
+  }
+  .pm-cal-weekdays div {
+    font-size: 0.68rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pm-cal-day {
+    min-height: 44px;
+    padding: 4px 2px;
+    font-size: 0.78rem;
+    border-radius: 8px;
+  }
+  .dates-list li {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .settings-option-row .form-check {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar > .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .navbar-brand {
+    font-size: 0.92rem;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .menu-bars-btn,
+  .navbar .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  #languageToggle {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    min-height: 32px;
+  }
 }
