@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sign in to PrajaMitra, register a new citizen account below Login, or recover a forgotten password.">
   <title>Login &amp; Account Access | PrajaMitra</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/prajamitra-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +14,15 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <div class="pm-preloader" id="pmPreloader" role="status" aria-label="Loading PrajaMitra">
+    <div class="pm-preloader__content">
+      <span class="pm-preloader__mark"><span class="pm-preloader__spinner" aria-hidden="true"></span><img src="../assets/images/prajamitra-icon.svg" alt="" width="68" height="68"></span>
+      <span class="pm-preloader__brand">PrajaMitra</span>
+      <span class="pm-preloader__message">Preparing citizen services</span>
+      <span class="pm-preloader__track" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+  <script src="../js/preloader.js"></script>
   <nav class="navbar sticky-top">
     <div class="container">
       <div class="d-flex align-items-center gap-3">
@@ -20,7 +30,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
         <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span class="brand-mark"><img src="../assets/images/prajamitra-icon.svg" alt="PrajaMitra logo" class="brand-logo"></span>
           <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
         </a>
       </div>
@@ -41,7 +51,7 @@
                 <div class="auth-aside">
                   <div>
                     <div class="auth-brand-top">
-                      <img src="../logo.png" alt="PrajaMitra logo">
+                      <img src="../assets/images/prajamitra-icon.svg" alt="PrajaMitra logo">
                       <div>
                         <strong class="d-block fs-6 lh-1">PrajaMitra</strong>
                         <small style="color:#d6e8dc;font-size:0.75rem;">ప్రజామిత్ర</small>
@@ -93,6 +103,8 @@
                           <button type="button" class="password-toggle" id="toggleLoginPass" aria-label="Show or hide password">
                             <i class="fa-regular fa-eye"></i>
                           </button>
+                          <span class="auth-fall-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                          <span class="auth-password-success" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
                         </div>
                         <div id="loginCapsWarn" class="small text-warning fw-semibold mt-1 d-none" data-i18n="capsLockMsg">
                           <i class="fa-solid fa-triangle-exclamation me-1"></i>Caps Lock appears to be turned on.
@@ -267,6 +279,8 @@
                             <button type="button" class="password-toggle" id="toggleRegPass" aria-label="Show or hide password">
                               <i class="fa-regular fa-eye"></i>
                             </button>
+                            <span class="auth-fall-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="auth-password-success" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
                           </div>
                           <div class="strength-meter"><span id="strengthBar"></span></div>
                           <small id="strengthLabel" class="text-muted" style="font-size:0.74rem;" data-i18n="regPassHint">Minimum 8 characters with letters, numbers &amp; symbols</small>
@@ -279,6 +293,8 @@
                             <button type="button" class="password-toggle" id="toggleRegConfirm" aria-label="Show or hide confirm password">
                               <i class="fa-regular fa-eye"></i>
                             </button>
+                            <span class="auth-fall-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="auth-password-success" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
                           </div>
                         </div>
 
@@ -350,8 +366,34 @@
       const regEmail = document.getElementById("regEmail");
       const regPass = document.getElementById("regPassword");
       const regConfirm = document.getElementById("regConfirm");
+      const loginPasswordWrap = passInput.closest(".password-wrap");
+      const regPasswordWrap = regPass.closest(".password-wrap");
+      const regConfirmWrap = regConfirm.closest(".password-wrap");
       const strengthBar = document.getElementById("strengthBar");
       const strengthLabel = document.getElementById("strengthLabel");
+      const passwordMotionTimers = new WeakMap();
+
+      function setPasswordMotion(wrap, state) {
+        if (!wrap) return;
+        const pending = passwordMotionTimers.get(wrap);
+        if (pending) clearTimeout(pending);
+        const field = wrap.querySelector("input");
+        if (!state) {
+          delete wrap.dataset.passwordState;
+          field?.removeAttribute("aria-invalid");
+          return;
+        }
+        wrap.dataset.passwordState = state;
+        field?.setAttribute("aria-invalid", state === "wrong" ? "true" : "false");
+        const timer = setTimeout(() => {
+          if (wrap.dataset.passwordState === state) {
+            delete wrap.dataset.passwordState;
+            field?.removeAttribute("aria-invalid");
+          }
+          passwordMotionTimers.delete(wrap);
+        }, state === "wrong" ? 850 : 1000);
+        passwordMotionTimers.set(wrap, timer);
+      }
 
       function showAlert(el, msg, type) {
         el.className = `alert alert-${type}`;
@@ -429,6 +471,9 @@
       toggleEye(document.getElementById("toggleForgotPass"), forgotNewPass);
       toggleEye(document.getElementById("toggleRegPass"), regPass);
       toggleEye(document.getElementById("toggleRegConfirm"), regConfirm);
+      [passInput, regPass, regConfirm].forEach(input => {
+        input.addEventListener("input", () => setPasswordMotion(input.closest(".password-wrap"), ""));
+      });
 
       // Caps Lock indicator on login password
       passInput.addEventListener("keyup", e => {
@@ -524,9 +569,14 @@
             document.getElementById("regName")?.focus();
           } else {
             showAlert(loginAlert, res.error, "danger");
+            if (res.wrongPassword) {
+              setPasswordMotion(loginPasswordWrap, "wrong");
+              passInput.focus({ preventScroll: true });
+            }
           }
           return;
         }
+        setPasswordMotion(loginPasswordWrap, "success");
         if (rememberInput.checked) {
           localStorage.setItem(REMEMBER_EMAIL_KEY, email);
         } else {
@@ -576,10 +626,14 @@
         e.preventDefault();
         if (regPass.value.length < 8) {
           showAlert(regAlert, "Password must be at least 8 characters long.", "danger");
+          setPasswordMotion(regPasswordWrap, "wrong");
+          regPass.focus({ preventScroll: true });
           return;
         }
         if (regPass.value !== regConfirm.value) {
           showAlert(regAlert, "Passwords do not match. Please re-enter them.", "danger");
+          setPasswordMotion(regConfirmWrap, "wrong");
+          regConfirm.focus({ preventScroll: true });
           return;
         }
         if (!document.getElementById("agreeTerms").checked) {
@@ -604,6 +658,8 @@
         if (typeof setLanguage === "function") {
           setLanguage(res.session.language);
         }
+        setPasswordMotion(regPasswordWrap, "success");
+        setPasswordMotion(regConfirmWrap, "success");
         showAlert(regAlert, `Account created for ${res.session.name} (User role)! Redirecting to User Dashboard...`, "success");
         setTimeout(() => {
           location.href = "user-dashboard.html";

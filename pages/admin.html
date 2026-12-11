@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="PrajaMitra frontend Admin Dashboard to manage services, government schemes, users and platform settings.">
   <title>Admin Dashboard | PrajaMitra</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/prajamitra-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +14,15 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <div class="pm-preloader" id="pmPreloader" role="status" aria-label="Loading PrajaMitra">
+    <div class="pm-preloader__content">
+      <span class="pm-preloader__mark"><span class="pm-preloader__spinner" aria-hidden="true"></span><img src="../assets/images/prajamitra-icon.svg" alt="" width="68" height="68"></span>
+      <span class="pm-preloader__brand">PrajaMitra</span>
+      <span class="pm-preloader__message">Preparing citizen services</span>
+      <span class="pm-preloader__track" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+  <script src="../js/preloader.js"></script>
   <nav class="navbar sticky-top">
     <div class="container">
       <div class="d-flex align-items-center gap-3">
@@ -20,7 +30,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
         <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-          <span class="brand-mark"><img src="../logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+          <span class="brand-mark"><img src="../assets/images/prajamitra-icon.svg" alt="PrajaMitra logo" class="brand-logo"></span>
           <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
         </a>
       </div>

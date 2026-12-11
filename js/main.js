@@ -77,7 +77,7 @@ function mountPagesDrawer() {
       <div class="offcanvas-header">
         <div class="d-flex align-items-center justify-content-between gap-2 w-100 me-2" id="pagesDrawerLabel">
           <div class="d-flex align-items-center gap-2">
-            <span class="brand-mark"><img src="${rootPrefix}logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
+            <span class="brand-mark"><img src="${rootPrefix}assets/images/prajamitra-icon.svg" alt="PrajaMitra logo" class="brand-logo"></span>
             <div><strong style="color:var(--green);">PrajaMitra</strong><small class="d-block" style="font:500 .72rem 'Noto Sans Telugu',sans-serif;color:var(--green2);">ప్రజామిత్ర</small></div>
           </div>
           <span class="badge ${roleBadgeClass} drawer-role-pill" data-i18n="${roleBadgeI18n}">${roleBadgeText}</span>
@@ -148,6 +148,17 @@ window.getCurrentLanguage = () => currentLang;
 if (langBtn) {
   langBtn.addEventListener("click", () => setLanguage(currentLang === "en" ? "te" : "en"));
 }
+const footerLanguageButtons = document.querySelectorAll("[data-language-choice]");
+function syncFooterLanguageButtons() {
+  footerLanguageButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.languageChoice === currentLang));
+  });
+}
+footerLanguageButtons.forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.languageChoice));
+});
+window.addEventListener("pm-lang-change", syncFooterLanguageButtons);
+syncFooterLanguageButtons();
 setLanguage(currentLang);
 
 const themeBtn = document.getElementById("themeToggle");
@@ -346,3 +357,125 @@ const yearEl = document.getElementById("year");
 if (yearEl && !yearEl.textContent.trim()) {
   yearEl.append(new Date().getFullYear());
 }
+
+(function mountBackToTop() {
+  const navbar = document.querySelector(".navbar");
+  if (navbar) {
+    const syncNavbar = () => navbar.classList.toggle("is-scrolled", window.scrollY > 12);
+    syncNavbar();
+    window.addEventListener("scroll", syncNavbar, { passive: true });
+  }
+
+  if (document.getElementById("backToTop")) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = "backToTop";
+  button.className = "back-to-top";
+  button.setAttribute("aria-label", "Back to top");
+  button.title = "Back to top";
+  button.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+  document.body.append(button);
+  const syncLabel = () => {
+    const label = window.getCurrentLanguage && window.getCurrentLanguage() === "te" ? "పైకి వెళ్లండి" : "Back to top";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  };
+  syncLabel();
+  window.addEventListener("pm-lang-change", syncLabel);
+
+  const syncVisibility = () => button.classList.toggle("is-visible", window.scrollY > 420);
+  window.addEventListener("scroll", syncVisibility, { passive: true });
+  button.addEventListener("click", () => {
+    const reduceMotion = document.body.classList.contains("reduce-motion")
+      || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  syncVisibility();
+})();
+
+(function mountAccessibilityToolbar() {
+  if (document.getElementById("pmAccessibilityToolbar")) return;
+  const inPages = /\/pages\//.test(location.pathname.replace(/\\/g, "/"));
+  const settingsHref = `${inPages ? "" : "pages/"}settings.html#accessibilitySection`;
+  const toolbar = document.createElement("div");
+  toolbar.className = "pm-a11y-toolbar";
+  toolbar.id = "pmAccessibilityToolbar";
+  toolbar.innerHTML = `
+    <button type="button" class="pm-a11y-trigger" id="pmAccessibilityToggle" aria-controls="pmAccessibilityPanel" aria-expanded="false">
+      <i class="fa-solid fa-universal-access" aria-hidden="true"></i><span class="visually-hidden" data-a11y-label="trigger">Accessibility options</span>
+    </button>
+    <div class="pm-a11y-panel" id="pmAccessibilityPanel" role="group" aria-labelledby="pmA11yTitle" hidden>
+      <div class="pm-a11y-panel-head"><strong id="pmA11yTitle" data-a11y-label="title">Accessibility</strong><button type="button" class="pm-a11y-close" data-a11y-label="close" aria-label="Close accessibility options"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+      <span class="pm-a11y-caption" data-a11y-label="textSize">Text size</span>
+      <div class="pm-a11y-size-controls"><button type="button" data-a11y-action="normal" aria-pressed="true">A−<span data-a11y-label="normal">Normal</span></button><button type="button" data-a11y-action="large" aria-pressed="false">A+<span data-a11y-label="large">Larger</span></button></div>
+      <button type="button" class="pm-a11y-contrast" id="pmA11yContrast" role="switch" aria-checked="false"><span data-a11y-label="contrast">High contrast</span><span class="pm-a11y-switch" aria-hidden="true"></span></button>
+      <a class="pm-a11y-settings" href="${settingsHref}" data-a11y-label="more">More accessibility settings</a>
+      <span class="visually-hidden" id="pmA11yStatus" aria-live="polite"></span>
+    </div>`;
+  document.body.append(toolbar);
+
+  const toggle = toolbar.querySelector("#pmAccessibilityToggle");
+  const panel = toolbar.querySelector("#pmAccessibilityPanel");
+  const contrast = toolbar.querySelector("#pmA11yContrast");
+  const status = toolbar.querySelector("#pmA11yStatus");
+  const words = {
+    en: { trigger: "Accessibility options", title: "Accessibility", close: "Close accessibility options", textSize: "Text size", normal: "Normal", large: "Larger", contrast: "High contrast", more: "More accessibility settings", on: "High contrast enabled", off: "High contrast disabled", normalSet: "Normal text size selected", largeSet: "Larger text size selected" },
+    te: { trigger: "ప్రాప్యత ఎంపికలు", title: "ప్రాప్యత", close: "ప్రాప్యత ఎంపికలను మూసివేయండి", textSize: "అక్షర పరిమాణం", normal: "సాధారణం", large: "పెద్దది", contrast: "అధిక కాంట్రాస్ట్", more: "మరిన్ని ప్రాప్యత సెట్టింగ్‌లు", on: "అధిక కాంట్రాస్ట్ ప్రారంభించబడింది", off: "అధిక కాంట్రాస్ట్ నిలిపివేయబడింది", normalSet: "సాధారణ అక్షర పరిమాణం ఎంచుకున్నారు", largeSet: "పెద్ద అక్షర పరిమాణం ఎంచుకున్నారు" }
+  };
+  const currentWords = () => words[window.getCurrentLanguage?.() === "te" ? "te" : "en"];
+
+  function syncToolbar() {
+    const copy = currentWords();
+    toolbar.querySelectorAll("[data-a11y-label]").forEach(el => {
+      const key = el.dataset.a11yLabel;
+      if (key === "close") el.setAttribute("aria-label", copy[key]);
+      else el.textContent = copy[key];
+    });
+    const prefs = window.PMAuth?.getPreferences?.() || {};
+    const isLarge = Boolean(prefs.largeText);
+    const isContrast = Boolean(prefs.highContrast);
+    toggle.setAttribute("aria-label", copy.trigger);
+    toolbar.querySelector('[data-a11y-action="normal"]').setAttribute("aria-pressed", String(!isLarge));
+    toolbar.querySelector('[data-a11y-action="large"]').setAttribute("aria-pressed", String(isLarge));
+    contrast.setAttribute("aria-checked", String(isContrast));
+  }
+
+  function updatePreferences(partial, message) {
+    if (window.PMAuth?.savePreferences) window.PMAuth.savePreferences(partial);
+    else {
+      const prefs = JSON.parse(localStorage.getItem("pm-prefs") || "{}");
+      localStorage.setItem("pm-prefs", JSON.stringify({ ...prefs, ...partial }));
+      window.applyThemeAndA11y?.();
+    }
+    syncToolbar();
+    status.textContent = message;
+  }
+
+  function closePanel(returnFocus) {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener("click", () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    toggle.setAttribute("aria-expanded", String(opening));
+    if (opening) toolbar.querySelector('[data-a11y-action="normal"]').focus();
+  });
+  toolbar.querySelector('[data-a11y-action="normal"]').addEventListener("click", () => updatePreferences({ largeText: false }, currentWords().normalSet));
+  toolbar.querySelector('[data-a11y-action="large"]').addEventListener("click", () => updatePreferences({ largeText: true }, currentWords().largeSet));
+  contrast.addEventListener("click", () => {
+    const enabled = contrast.getAttribute("aria-checked") !== "true";
+    updatePreferences({ highContrast: enabled }, currentWords()[enabled ? "on" : "off"]);
+  });
+  toolbar.querySelector(".pm-a11y-close").addEventListener("click", () => closePanel(true));
+  document.addEventListener("click", event => {
+    if (!toolbar.contains(event.target)) closePanel(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) closePanel(true);
+  });
+  window.addEventListener("pm-lang-change", syncToolbar);
+  syncToolbar();
+})();

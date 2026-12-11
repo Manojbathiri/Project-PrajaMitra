@@ -11,17 +11,30 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/prajamitra-icon.svg">
 </head>
 <body>
+  <div class="pm-preloader" id="pmPreloader" role="status" aria-label="Loading PrajaMitra">
+    <div class="pm-preloader__content">
+      <span class="pm-preloader__mark"><span class="pm-preloader__spinner" aria-hidden="true"></span><img src="assets/images/prajamitra-icon.svg" alt="" width="68" height="68"></span>
+      <span class="pm-preloader__brand">PrajaMitra</span>
+      <span class="pm-preloader__message">Preparing citizen services</span>
+      <span class="pm-preloader__track" aria-hidden="true"><span></span></span>
+    </div>
+  </div>
+  <script src="js/preloader.js"></script>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav class="navbar sticky-top">
     <div class="container">
       <div class="d-flex align-items-center gap-3">
         <button type="button" class="menu-bars-btn" data-bs-toggle="offcanvas" data-bs-target="#pagesDrawer" aria-controls="pagesDrawer" aria-label="Open all pages menu">
           <i class="fa-solid fa-bars"></i>
         </button>
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-          <span class="brand-mark"><img src="logo.png" alt="PrajaMitra logo" class="brand-logo"></span>
-          <span><strong>PrajaMitra</strong><small>ప్రజామిత్ర</small></span>
+        <a class="navbar-brand navbar-logo-link" href="index.html" aria-label="PrajaMitra home">
+          <picture class="navbar-logo-picture">
+            <source media="(max-width: 575px)" srcset="assets/images/prajamitra-logo-compact.svg">
+            <img src="assets/images/prajamitra-logo.svg" class="navbar-logo" alt="PrajaMitra — Citizen Services and Public Information">
+          </picture>
         </a>
       </div>
       <div class="d-flex align-items-center gap-2 ms-auto">
@@ -31,7 +44,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
     <section class="hero-section">
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
@@ -59,11 +72,42 @@
             </div>
             <p class="trust-note"><i class="fa-solid fa-circle-info me-2"></i><span data-i18n="disclaimer">Independent public information platform. Not affiliated with any government department.</span></p>
           </div>
-          <div class="col-12 d-lg-none">
-            <div class="hero-mobile-visual">
-              <img src="backgroung image.png" alt="Citizens exploring public services and government schemes on PrajaMitra">
-            </div>
+        </div>
+        <div class="announcement-ticker hero-announcement-ticker" id="homeAnnouncementTicker" aria-label="Latest public announcements">
+          <strong class="announcement-ticker-label"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-home-en="Latest updates" data-home-te="తాజా నవీకరణలు">Latest updates</span></strong>
+          <div class="announcement-ticker-viewport" role="region" aria-label="Scrolling announcements">
+            <div class="announcement-ticker-track" id="homeAnnouncementTrack"><span class="announcement-skeleton" aria-hidden="true"></span></div>
           </div>
+          <button type="button" class="announcement-pause" id="announcementPause" aria-label="Pause announcement scrolling" aria-pressed="false" disabled><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+        </div>
+        <div class="hero-mobile-visual">
+          <img src="backgroung image.png" alt="Citizens exploring public services and government schemes on PrajaMitra">
+        </div>
+      </div>
+    </section>
+
+    <section class="scheme-marquee-section" aria-labelledby="schemeMarqueeTitle">
+      <div class="container">
+        <div class="scheme-marquee-heading">
+          <div>
+            <span class="eyebrow" data-i18n="homeMarqueeEyebrow">PUBLIC SUPPORT, AT A GLANCE</span>
+            <h2 id="schemeMarqueeTitle" data-i18n="homeMarqueeTitle">Government schemes &amp; services</h2>
+            <p data-i18n="homeMarqueeText">Explore popular programmes and trusted citizen services.</p>
+          </div>
+          <a href="pages/schemes.html" class="text-link" data-i18n="homeMarqueeLink">Explore all schemes <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="scheme-marquee" aria-label="Scrolling government schemes and public services">
+          <div class="scheme-marquee-track" id="schemeMarqueeTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-stats-section" aria-label="PrajaMitra at a glance">
+      <div class="container">
+        <div class="home-stats-grid">
+          <article class="home-stat-card"><span class="home-stat-icon"><i class="fa-solid fa-landmark"></i></span><strong><span data-home-counter="schemes">0</span></strong><span data-home-stat-label data-en="Scheme listings" data-te="పథకాల జాబితాలు">Scheme listings</span></article>
+          <article class="home-stat-card"><span class="home-stat-icon"><i class="fa-solid fa-handshake-angle"></i></span><strong><span data-home-counter="services">0</span></strong><span data-home-stat-label data-en="Service listings" data-te="సేవల జాబితాలు">Service listings</span></article>
+          <article class="home-stat-card"><span class="home-stat-icon"><i class="fa-solid fa-language"></i></span><strong><span data-home-counter="languages">0</span></strong><span data-home-stat-label data-en="Languages supported" data-te="మద్దతు ఉన్న భాషలు">Languages supported</span></article>
         </div>
       </div>
     </section>
@@ -77,22 +121,49 @@
           <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#women"><span class="audience-icon rose"><i class="fa-solid fa-hands-holding-circle"></i></span><h3 data-i18n="women">Women</h3><p data-i18n="womenSub">Welfare and empowerment</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
           <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#senior"><span class="audience-icon gold"><i class="fa-solid fa-person-cane"></i></span><h3 data-i18n="seniors">Senior Citizens</h3><p data-i18n="seniorsSub">Pension and social support</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
           <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#identity"><span class="audience-icon"><i class="fa-solid fa-id-card"></i></span><h3 data-i18n="catIdentity">Identity &amp; Certificates</h3><p data-i18n="catIdentitySub">Aadhaar, PAN, Voter ID &amp; Passport</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
-          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html#epfo"><span class="audience-icon blue"><i class="fa-solid fa-briefcase"></i></span><h3 data-i18n="catJobs">Youth &amp; Digital Skills</h3><p data-i18n="catJobsSub">Employment, e-Shram &amp; MSME</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
+          <div class="col-6 col-lg-4"><a class="audience-card" href="pages/services.html"><span class="audience-icon blue"><i class="fa-solid fa-briefcase"></i></span><h3 data-i18n="catJobs">Youth &amp; Digital Skills</h3><p data-i18n="catJobsSub">Employment, e-Shram &amp; MSME</p><span class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a></div>
         </div>
+      </div>
+    </section>
+
+    <section class="home-steps-section section-pad soft-bg" aria-labelledby="homeStepsTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow" data-home-en="A CLEAR PATH FORWARD" data-home-te="స్పష్టమైన మార్గదర్శకం">A CLEAR PATH FORWARD</span>
+            <h2 id="homeStepsTitle" data-home-en="How PrajaMitra works" data-home-te="ప్రజామిత్ర ఎలా సహాయపడుతుంది">How PrajaMitra works</h2>
+            <p data-home-en="Use these steps to move from a question to the right official resource." data-home-te="మీ ప్రశ్నకు సరైన అధికారిక సమాచారాన్ని కనుగొనడానికి ఈ దశలను అనుసరించండి.">Use these steps to move from a question to the right official resource.</p>
+          </div>
+        </div>
+        <ol class="home-steps-grid">
+          <li class="home-step-card"><span class="home-step-number">01</span><span class="home-step-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span><h3 data-home-en="Find a service" data-home-te="సేవను కనుగొనండి">Find a service</h3><p data-home-en="Browse by citizen category or search by scheme, service, or topic." data-home-te="పౌరుల వర్గం ద్వారా చూడండి లేదా పథకం, సేవ, అంశం కోసం వెతకండి.">Browse by citizen category or search by scheme, service, or topic.</p><a href="pages/services.html" data-home-en="Browse services" data-home-te="సేవలను చూడండి">Browse services <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a></li>
+          <li class="home-step-card"><span class="home-step-number">02</span><span class="home-step-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><h3 data-home-en="Review the details" data-home-te="వివరాలను పరిశీలించండి">Review the details</h3><p data-home-en="Read the available scheme information, eligibility notes, and process guide." data-home-te="అందుబాటులో ఉన్న పథకం వివరాలు, అర్హత సమాచారం, ప్రక్రియ మార్గదర్శిని చదవండి.">Read the available scheme information, eligibility notes, and process guide.</p><a href="pages/schemes.html" data-home-en="Explore schemes" data-home-te="పథకాలను చూడండి">Explore schemes <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a></li>
+          <li class="home-step-card"><span class="home-step-number">03</span><span class="home-step-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span><h3 data-home-en="Prepare to apply" data-home-te="దరఖాస్తుకు సిద్ధం అవ్వండి">Prepare to apply</h3><p data-home-en="Use the listed document guidance and confirm current requirements before applying." data-home-te="పత్రాల మార్గదర్శకాన్ని ఉపయోగించి, దరఖాస్తు ముందు తాజా అవసరాలను నిర్ధారించుకోండి.">Use the listed document guidance and confirm current requirements before applying.</p><a href="pages/guides.html" data-home-en="Read the guides" data-home-te="మార్గదర్శకాలను చదవండి">Read the guides <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a></li>
+          <li class="home-step-card"><span class="home-step-number">04</span><span class="home-step-icon" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span><h3 data-home-en="Continue with the official source" data-home-te="అధికారిక వనరుతో కొనసాగండి">Continue with the official source</h3><p data-home-en="Confirm current rules and use the official government link shown with the information." data-home-te="ప్రస్తుత నియమాలను నిర్ధారించి, సమాచారంతో ఇచ్చిన అధికారిక ప్రభుత్వ లింక్‌ను ఉపయోగించండి.">Confirm current rules and use the official government link shown with the information.</p><a href="pages/schemes.html" data-home-en="Find official links" data-home-te="అధికారిక లింక్‌లను కనుగొనండి">Find official links <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i></a></li>
+        </ol>
       </div>
     </section>
 
     <section class="section-pad soft-bg">
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow" data-i18n="homeSchEyebrow">FEATURED WELFARE SUPPORT</span><h2 data-i18n="homeSchTitle">Popular Government Schemes</h2><p data-i18n="homeSchText">Explore verified scheme details, benefits, eligibility, and official links.</p></div><a href="pages/schemes.html" class="text-link" data-i18n="allSchemesLink">All schemes <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
-        <div class="row g-4" id="homePopularSchemes"></div>
+        <div class="row g-4" id="homePopularSchemes">
+          <div class="col-md-6 col-lg-3" aria-hidden="true"><div class="home-skeleton-card"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+          <div class="col-md-6 col-lg-3" aria-hidden="true"><div class="home-skeleton-card"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+          <div class="col-md-6 col-lg-3" aria-hidden="true"><div class="home-skeleton-card"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+          <div class="col-md-6 col-lg-3" aria-hidden="true"><div class="home-skeleton-card"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+        </div>
       </div>
     </section>
 
     <section class="section-pad">
       <div class="container">
         <div class="section-heading"><div><span class="eyebrow" data-i18n="homeUpdEyebrow">NOTIFICATIONS &amp; CALENDAR</span><h2 data-i18n="homeUpdTitle">Latest Government Updates</h2><p data-i18n="homeUpdText">Recent application start dates, approaching deadlines, and public-service notices.</p></div><a href="pages/notifications.html" class="text-link" data-i18n="allUpdatesLink">All updates <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
-        <div class="row g-4" id="homeLatestUpdates"></div>
+        <div class="row g-4" id="homeLatestUpdates">
+          <div class="col-md-6 col-lg-4" aria-hidden="true"><div class="home-skeleton-card home-update-skeleton"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+          <div class="col-md-6 col-lg-4" aria-hidden="true"><div class="home-skeleton-card home-update-skeleton"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+          <div class="col-md-6 col-lg-4" aria-hidden="true"><div class="home-skeleton-card home-update-skeleton"><span class="skeleton-line w-25"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-100"></span><span class="skeleton-line w-50"></span></div></div>
+        </div>
       </div>
     </section>
 
@@ -102,7 +173,7 @@
         <div class="row g-4">
           <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon"><i class="fa-solid fa-id-card"></i></div><span class="tag" data-i18n="homeCard1Tag">IDENTITY</span><h3 data-i18n="homeCard1Title">Aadhaar information</h3><p data-i18n="homeCard1Desc">Understand update options, required documents and official support channels.</p><a href="pages/guides.html#aadhaar" data-i18n="readGuide">Read guide <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
           <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon blue"><i class="fa-solid fa-file-lines"></i></div><span class="tag" data-i18n="homeCard2Tag">CERTIFICATES</span><h3 data-i18n="homeCard2Title">Income certificate</h3><p data-i18n="homeCard2Desc">Learn about common requirements and where to find application information.</p><a href="pages/guides.html#income" data-i18n="readGuide">Read guide <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
-          <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon gold"><i class="fa-solid fa-graduation-cap"></i></div><span class="tag" data-i18n="homeCard3Tag">EDUCATION</span><h3 data-i18n="homeCard3Title">Scholarship information</h3><p data-i18n="homeCard3Desc">Explore scholarship resources and prepare before applying.</p><a href="pages/schemes.html#education" data-i18n="exploreSchemesLink">Explore schemes <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
+          <div class="col-md-6 col-lg-4"><article class="service-card"><div class="service-icon gold"><i class="fa-solid fa-graduation-cap"></i></div><span class="tag" data-i18n="homeCard3Tag">EDUCATION</span><h3 data-i18n="homeCard3Title">Scholarship information</h3><p data-i18n="homeCard3Desc">Explore scholarship resources and prepare before applying.</p><a href="pages/schemes.html" data-i18n="exploreSchemesLink">Explore schemes <i class="fa-solid fa-arrow-right ms-1"></i></a></article></div>
         </div>
       </div>
     </section>
@@ -117,24 +188,104 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-5"><a class="footer-brand" href="index.html"><span class="brand-mark"><img src="logo.png" alt="PrajaMitra logo" class="brand-logo"></span> PrajaMitra <small>ప్రజామిత్ర</small></a><p class="footer-copy" data-i18n="footerTagline">Making public information easier to understand and access for every citizen.</p></div><div class="col-6 col-lg-2"><h4 data-i18n="footerExplore">Explore</h4><a href="pages/services.html" data-i18n="navServices">Services</a><a href="pages/schemes.html" data-i18n="navSchemes">Schemes</a><a href="pages/notifications.html" data-i18n="navNotifications">Notifications</a><a href="pages/guides.html" data-i18n="navGuides">How-to Guides</a></div><div class="col-6 col-lg-2"><h4 data-i18n="footerLearn">Learn</h4><a href="pages/learning.html" data-i18n="navLearning">Digital Learning</a><a href="pages/learning.html#safety" data-i18n="footerCyber">Cyber Safety</a><a href="pages/login.html" data-i18n="footerCitizenLogin">Citizen Login</a></div><div class="col-lg-3"><h4 data-i18n="footerNoteTitle">Important note</h4><p class="footer-copy small" data-i18n="footerNoteBody">PrajaMitra is an independent information project. Always confirm current rules and applications through the linked official government portal.</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> PrajaMitra. <span data-i18n="footerRights">All rights reserved.</span></span><span data-i18n="footerMotto">Built for information • access • empowerment</span></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-5"><a class="footer-brand" href="index.html"><img src="assets/images/prajamitra-logo.svg" alt="PrajaMitra — Citizen Services and Public Information" loading="lazy"></a><h4 data-home-en="About PrajaMitra" data-home-te="ప్రజామిత్ర గురించి">About PrajaMitra</h4><p class="footer-copy" data-i18n="footerTagline">Making public information easier to understand and access for every citizen.</p></div><div class="col-6 col-lg-2"><h4 data-i18n="footerExplore">Explore</h4><a href="pages/services.html" data-i18n="navServices">Services</a><a href="pages/schemes.html" data-i18n="navSchemes">Schemes</a><a href="pages/notifications.html" data-i18n="navNotifications">Notifications</a><a href="pages/guides.html" data-i18n="navGuides">How-to Guides</a></div><div class="col-6 col-lg-2"><h4 data-i18n="footerLearn">Learn</h4><a href="pages/learning.html" data-i18n="navLearning">Digital Learning</a><a href="pages/learning.html#safety" data-i18n="footerCyber">Cyber Safety</a><a href="pages/settings.html#langPrefsSection" data-home-en="Language settings" data-home-te="భాషా సెట్టింగ్‌లు">Language settings</a><a href="pages/settings.html#accessibilitySection" data-home-en="Accessibility settings" data-home-te="ప్రాప్యత సెట్టింగ్‌లు">Accessibility settings</a><a href="pages/login.html" data-i18n="footerCitizenLogin">Citizen Login</a></div><div class="col-lg-3"><h4 data-i18n="footerNoteTitle">Important note</h4><p class="footer-copy small" data-i18n="footerNoteBody">PrajaMitra is an independent information project. Always confirm current rules and applications through the linked official government portal.</p></div></div><div class="footer-official-resources" aria-label="Official government resources"><h4 data-home-en="Official government resources" data-home-te="అధికారిక ప్రభుత్వ వనరులు">Official government resources</h4><a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">PM-KISAN <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">National Scholarship Portal <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://pmjay.gov.in/" target="_blank" rel="noopener noreferrer">Ayushman Bharat (PM-JAY) <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div><div class="footer-language" aria-label="Choose display language"><span>Language</span><button type="button" data-language-choice="en" aria-label="Display site in English">English</button><button type="button" data-language-choice="te" aria-label="ప్రజామిత్రను తెలుగులో చూపించండి">తెలుగు</button></div><div class="footer-bottom"><span>© <span id="year"></span> PrajaMitra. <span data-i18n="footerRights">All rights reserved.</span></span><span data-i18n="footerMotto">Built for information • access • empowerment</span></div></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/notifications.js"></script><script src="js/i18n.js"></script><script src="js/main.js"></script>
+  <script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/notifications.js"></script><script src="js/i18n.js"></script><script src="js/main.js"></script><script src="js/scheme-marquee.js"></script><script src="js/home-motion.js"></script>
   <script>
     (function () {
+      const title = document.querySelector('.hero-section h1[data-i18n="heroTitle"]');
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let titleTimer;
+
+      function typeHeroTitle() {
+        if (!title) return;
+        const accent = title.querySelector("span");
+        if (!accent) return;
+
+        const fullText = accent.textContent;
+        window.clearInterval(titleTimer);
+        if (reduceMotion.matches || document.body.classList.contains("reduce-motion")) {
+          accent.textContent = fullText;
+          accent.classList.remove("typing-text");
+          return;
+        }
+
+        let position = 0;
+        accent.textContent = "";
+        accent.classList.add("typing-text");
+        titleTimer = window.setInterval(() => {
+          if (!accent.isConnected || title.querySelector("span") !== accent) {
+            window.clearInterval(titleTimer);
+            return;
+          }
+          accent.textContent = fullText.slice(0, ++position);
+          if (position >= fullText.length) {
+            window.clearInterval(titleTimer);
+            accent.classList.remove("typing-text");
+          }
+        }, 55);
+      }
+
+      window.addEventListener("pm-lang-change", typeHeroTitle);
+      typeHeroTitle();
+
       const esc = window.PMAuth ? PMAuth.escapeHtml : (s => String(s || ""));
       function renderHomeDynamic() {
         const lang = window.getCurrentLanguage ? window.getCurrentLanguage() : "en";
         const te = lang === "te";
+        const ticker = document.getElementById("homeAnnouncementTicker");
+        const tickerTrack = document.getElementById("homeAnnouncementTrack");
+        const tickerPause = document.getElementById("announcementPause");
+        if (ticker && tickerTrack && typeof PMNotifications !== "undefined") {
+          const announcements = PMNotifications.getPublished().slice(0, 5);
+          if (announcements.length) {
+            const renderTickerItems = () => announcements.map(item => {
+              const localized = PMNotifications.localizeNotif(item, lang);
+              const category = PMNotifications.getCategoryInfo(item.category);
+              const date = item.lastDate || item.startDate;
+              const dateText = date ? PMNotifications.formatDisplayDate(date) : (te ? "వివరాలు చూడండి" : "View details");
+              return `<a class="announcement-ticker-item" href="pages/notifications.html"><span class="announcement-ticker-icon"><i class="fa-solid fa-bell" aria-hidden="true"></i></span><span class="announcement-ticker-copy"><small>${esc(te ? category.te : category.en)}</small><strong>${esc(localized.displayTitle)}</strong><span>${esc(dateText)}</span></span><i class="fa-solid fa-arrow-right announcement-ticker-arrow" aria-hidden="true"></i></a>`;
+            }).join("");
+            const run = renderTickerItems();
+            tickerTrack.innerHTML = `<div class="announcement-ticker-run">${run}</div><div class="announcement-ticker-run" aria-hidden="true">${run.replaceAll('class="announcement-ticker-item"', 'class="announcement-ticker-item" tabindex="-1"')}</div>`;
+            ticker.hidden = false;
+            if (tickerPause) {
+              tickerPause.disabled = false;
+              const syncPauseButton = () => {
+                const paused = ticker.classList.contains("is-paused");
+                const label = te
+                  ? (paused ? "ప్రకటనల స్క్రోలింగ్ కొనసాగించు" : "ప్రకటనల స్క్రోలింగ్ ఆపు")
+                  : (paused ? "Resume announcement scrolling" : "Pause announcement scrolling");
+                tickerPause.setAttribute("aria-label", label);
+                tickerPause.setAttribute("aria-pressed", String(paused));
+                tickerPause.innerHTML = `<i class="fa-solid ${paused ? "fa-play" : "fa-pause"}" aria-hidden="true"></i>`;
+              };
+              if (tickerPause.dataset.bound !== "true") {
+                tickerPause.addEventListener("click", () => {
+                  ticker.classList.toggle("is-paused");
+                  syncPauseButton();
+                });
+                tickerPause.dataset.bound = "true";
+              }
+              syncPauseButton();
+            }
+          } else {
+            ticker.hidden = true;
+          }
+        }
         const schWrap = document.getElementById("homePopularSchemes");
         if (schWrap && typeof getSchemes === "function") {
           const picks = getSchemes().filter(s => ["sch-1", "sch-3", "sch-8", "sch-13"].includes(s.id));
           schWrap.innerHTML = picks.map(s => {
             const loc = (te && window.PM_SCHEME_TE && window.PM_SCHEME_TE[s.id]) ? { ...s, ...window.PM_SCHEME_TE[s.id] } : s;
+            const isVerified = s.status === "Verified" && Boolean(s.verifiedAt);
+            const schemeStatus = isVerified
+              ? (te ? "ధృవీకరించిన సమాచారం" : "Verified information")
+              : (te ? "సమీక్ష అవసరం" : "Review needed");
             return `
               <div class="col-md-6 col-lg-3">
                 <article class="service-card d-flex flex-column">
-                  <span class="tag">${esc((loc.group || "").toUpperCase())}</span>
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="tag">${esc((loc.group || "").toUpperCase())}</span><span class="scheme-review-pill ${isVerified ? "is-verified" : "needs-review"}"><i class="fa-solid ${isVerified ? "fa-circle-check" : "fa-circle-exclamation"}" aria-hidden="true"></i>${esc(schemeStatus)}</span></div>
                   <h3 class="mt-2">${esc(loc.title)}</h3>
                   <p class="flex-grow-1">${esc(loc.desc)}</p>
                   <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
@@ -154,6 +305,14 @@
             const loc = PMNotifications.localizeNotif(n, lang);
             const cat = PMNotifications.getCategoryInfo(n.category);
             const appSt = PMNotifications.getApplicationStatusInfo ? PMNotifications.getApplicationStatusInfo(n) : null;
+            const verifiedDate = n.lastVerified ? PMNotifications.formatDisplayDate(n.lastVerified) : "";
+            const officialUrl = /^https?:\/\//i.test(n.url || "") ? n.url : "";
+            const verifiedLabel = n.lastVerified
+              ? (te ? "ధృవీకరించిన నవీకరణ" : "Verified update")
+              : (te ? "సాధారణ సమాచారం" : "General information");
+            const dateParts = [];
+            if (n.startDate) dateParts.push(`${te ? "ప్రారంభం" : "Starts"}: ${PMNotifications.formatDisplayDate(n.startDate)}`);
+            if (n.lastDate) dateParts.push(`${te ? "చివరి తేదీ" : "Closing"}: ${PMNotifications.formatDisplayDate(n.lastDate)}`);
             return `
               <div class="col-md-6 col-lg-4">
                 <article class="content-card d-flex flex-column">
@@ -163,7 +322,12 @@
                   </div>
                   <h3 class="h6 fw-bold">${esc(loc.displayTitle)}</h3>
                   <p class="small flex-grow-1 mb-2">${esc(loc.displayDesc)}</p>
+                  <div class="home-update-meta">
+                    <span class="home-update-verification ${n.lastVerified ? "is-verified" : "is-general"}"><i class="fa-solid ${n.lastVerified ? "fa-circle-check" : "fa-circle-info"}" aria-hidden="true"></i>${esc(verifiedLabel)}${verifiedDate ? ` · ${esc(verifiedDate)}` : ""}</span>
+                    ${dateParts.length ? `<span class="home-update-dates">${dateParts.map(esc).join(" · ")}</span>` : ""}
+                  </div>
                   <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top small">
+                    ${officialUrl ? `<a href="${esc(officialUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${te ? "అధికారిక మూలం" : "Official source"}: ${esc(loc.displayTitle)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="visually-hidden">${te ? "అధికారిక మూలం" : "Official source"}</span></a>` : ""}
                     <a href="pages/notifications.html">${te ? "నోటిఫికేషన్లు" : "Read Update"} <i class="fa-solid fa-arrow-right ms-1"></i></a>
                     <a href="pages/calendar.html">${te ? "క్యాలెండర్" : "Calendar"}</a>
                   </div>
